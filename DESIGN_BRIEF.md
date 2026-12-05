@@ -12,7 +12,7 @@ A personal closet app inspired by Cher Horowitz's outfit computer in *Clueless* 
 - **Devices:** three layouts, each designed for its screen, not stretched from another.
   - **Phone (main): iPhone 17**, about 402 × 874 points. Portrait only. Respect the Dynamic Island at the top and the home indicator at the bottom.
   - **Tablet: iPad 9th generation (10.2")**, 810 × 1080 points portrait and 1080 × 810 landscape. It has a home button, so no notch or home-indicator area. Design both orientations.
-  - **Desktop: laptop browser**, 1440 × 900.
+  - **Laptop: MacBook Air**, in Safari or Chrome. Design at **1470 × 956**, the 13.6" MacBook Air's default screen size; check the exact model. The browser's own bars take roughly the top 80–100 points, so keep the key content (the outfit, the verdict, Dress me) inside the visible page area of about 1470 × 860. Any wider screen just adds more kiss-print wall around the computer window.
 - **What the main screen does:** show one outfit at a time, made of a top, a bottom, shoes and one accessory, that I can change piece by piece in a second or two.
 
 ---
@@ -68,7 +68,7 @@ The actual pins are saved in the `moodboard/` folder next to this file. Look at 
 | <img src="moodboard/newspaper-life-is-better-in-pink.jpg" width="140"> | "The New York Press" pink newspaper | A third cover style for saved looks: a newspaper front page with a big serif headline, e.g. "Life is better in this fit" |
 | <img src="moodboard/album-poster-red.jpg" width="140"> <img src="moodboard/album-poster-pink.jpg" width="140"> <img src="moodboard/poster-hardstone-tracklist.jpg" width="140"> <img src="moodboard/poster-bw-tracklist.jpg" width="140"> <img src="moodboard/album-tracklist.jpg" width="140"> | Album posters with tracklists | Saved looks as album covers, with your pieces listed like a tracklist. Also the source for the condensed poster type, grain and photocopy texture. |
 | <img src="moodboard/poster-big-serif-overlap.jpg" width="140"> <img src="moodboard/poster-pink-blur-type.jpg" width="140"> | Big serif type over photos, blurred pink type | Big headings: huge serif words overlapping the outfit, sometimes blurred in pink, e.g. on the Looks screen and the boot screen |
-| <img src="moodboard/clipped-photo-wall.jpg" width="140"> | White wire grid with Polaroids and hanging dried flowers | Wardrobe on desktop: your clothes as Polaroids clipped to a white wire grid, with dried flowers hanging below |
+| <img src="moodboard/clipped-photo-wall.jpg" width="140"> | White wire grid with Polaroids and hanging dried flowers | Wardrobe on the MacBook Air: your clothes as Polaroids clipped to a white wire grid, with dried flowers hanging below |
 | <img src="moodboard/butterfly-collage.jpg" width="140"> | Butterfly-shaped corkboard covered in pinned flyers | Empty closet: an empty dark butterfly corkboard where your first pieces get pinned |
 | <img src="moodboard/kiss-print.jpg" width="140"> <img src="moodboard/red-lipstick-collage.jpg" width="140"> | Kiss prints and red lipstick | The kiss-print pattern behind the computer (the side panels). Lipstick and handwritten notes as small details. |
 | <img src="moodboard/red-gingham-cherries-collage.jpg" width="140"> <img src="moodboard/pink-cherry-collage.jpg" width="140"> | Cherries, red gingham, pink cherry collage | Cherries as the app's little icon motif (favicon, loading dots, the lock on a reel). Red gingham as a texture on one or two surfaces, e.g. the tab bar. Sticky notes for notes on an item. |
@@ -323,7 +323,7 @@ Below the reels:
 - Everything fits in one screen on an iPhone without scrolling.
 - Thumb-reachable: "Dress me" and the tab bar sit low.
 
-**Desktop layout (1440px):**
+**MacBook Air layout (1470 × 956):**
 - The computer window sits in the centre of a "bedroom wall" with the kiss-print pattern and a few collage scraps.
 - Inside the window: the outfit stack on the left (large), and a side panel on the right with the verdict, "Dress me", "Save", and a strip of thumbnails for the active reel so I can jump straight to an item.
 - Optional: a second small window showing today's saved looks.
@@ -368,7 +368,7 @@ Each page has:
 - Tap an item to open its detail card, styled as a "now playing" card like the song-card collages. The piece is the cover art, the name is the song title, and the category and vibe sit where the artist and album would. It also shows colour, pattern, a sticky-note for notes, and edit and delete.
 - Phone: 2 columns of Polaroid-style cards, each with a small black binder clip at the top.
 - iPad: 3 columns in portrait, 4 in landscape, with the clip detail.
-- Desktop: items as Polaroids clipped to a white wire grid, with dried flowers tucked in and hanging below, exactly like the wire-grid pin on my board.
+- MacBook Air: items as Polaroids clipped to a white wire grid, with dried flowers tucked in and hanging below, exactly like the wire-grid pin on my board.
 
 ### 5.5 Add an item (most used after Closet; must be quick)
 1. Take a photo or pick one from the gallery.
@@ -379,7 +379,7 @@ Each page has:
 
 - Phone: full-screen steps with a progress bar styled as a pixel loading bar.
 - iPad: the phone steps inside a centred dialog window, and picking several photos from the gallery at once.
-- Desktop: one dialog window with drag-and-drop for several photos at once.
+- MacBook Air: one dialog window with drag-and-drop for several photos at once.
 - I'll be adding a lot at first, so design an "add another" loop after saving.
 
 ### 5.6 Saved looks (lookbook)
@@ -387,7 +387,7 @@ Each page has:
   - **Magazine cover:** a Vogue-style masthead, the outfit in the middle, and a title in the affirmation-card serif ("Solo date", "Monday office").
   - **Album cover:** condensed poster type with photocopy grain, and the pieces listed as a tracklist, like the Hardstone and black-and-white tracklist posters.
   - **Newspaper front page:** pink newsprint, a masthead and a big italic serif headline about the look, like "The New York Press" pin.
-- Phone: a vertical feed or 2-column grid. iPad: 3–4 covers per row. Desktop: a wall of covers.
+- Phone: a vertical feed or 2-column grid. iPad: 3–4 covers per row. MacBook Air: a wall of covers.
 - Tap a look to load it back into the Closet.
 
 ### 5.7 Empty and edge states
@@ -424,13 +424,57 @@ Short, playful, a bit sassy, in the voice of the script posters on my board. Exa
 
 ---
 
-## 8. What I need back from Claude Design
+## 8. Every page and every size
 
-1. **iPhone 17 frames (402 × 874)** for: Boot, Closet (default, spinning, MATCH, MIS-MATCH, and the same four in dark mode), Wardrobe, Item detail, Add item (each step), Saved looks, Empty closet, a category page (Accessories with its tabs, and Bottoms with Skirts and Jeans), an empty category page, and the Closet with accessories on (earrings, necklace, bangles and hair clip all worn).
-2. **iPad 10.2" frames**: portrait (810 × 1080) and landscape (1080 × 810) for Closet, Wardrobe, a category page, Add item and Saved looks.
-3. **Desktop frames (1440 × 900)** for: Closet, Wardrobe, a category page, Add item dialog, Saved looks.
-4. **A component sheet:** window chrome, title bar, bevelled buttons (default, pressed, disabled), reel with lock, neon verdict sign, filter chips, tab bar, magazine cut-out treatment, magazine, album and newspaper cover cards, "now playing" item card, music-player reel controls, clip and string, spinning records (pink and black), cherry icons, red tape, sticky note, comic burst.
-5. **Tokens:** final colours, type scale, spacing, radii, shadows and the grain or texture approach, so the build can match exactly.
+This is the full list of pages the app needs. Design each one at every size marked ●. A ○ means that page, or that state, only needs one example frame there; the build will follow the same pattern.
+
+**Frame sizes**
+
+| Device | Frame | Notes |
+|---|---|---|
+| iPhone 17 | 402 × 874 | Portrait only. Keep clear of the Dynamic Island (top) and the home indicator (bottom). |
+| iPad 9th gen 10.2", portrait | 810 × 1080 | Has a home button, so no notch or home-bar area. |
+| iPad 9th gen 10.2", landscape | 1080 × 810 | |
+| MacBook Air 13.6" | 1470 × 956 | Visible page about 1470 × 860 inside the browser. |
+
+**Pages**
+
+| # | Page | States to show | iPhone | iPad portrait | iPad landscape | MacBook Air |
+|---|---|---|:-:|:-:|:-:|:-:|
+| 1 | **Boot screen** | Loading (record spinning up) | ● | ○ | ○ | ● |
+| 2 | **Unlock** | Passcode or Face ID prompt, so only I can open my closet (it's online so my devices sync) | ● | ○ | ○ | ● |
+| 3 | **Closet** (main) | Default · Dress me spinning · MATCH! · MIS-MATCH! · a reel locked · accessories worn (earrings, necklace, bangles, hair clip) · Bottoms toggled to Skirts | ● all | ● | ● | ● |
+| 4 | **Closet, dark mode** | Default · MATCH! · MIS-MATCH! | ● | ○ | ○ | ● |
+| 5 | **Wardrobe** (everything) | All items · filtered (e.g. Earrings) · colour filter open | ● | ● | ● | ● |
+| 6 | **Category page: Tops** | Full | ● | ○ | ○ | ○ |
+| 7 | **Category page: Bottoms** | ALL · SKIRTS · JEANS tabs | ● | ● | ○ | ● |
+| 8 | **Category page: Shoes** | Full | ● | ○ | ○ | ○ |
+| 9 | **Category page: Accessories** | ALL · BANGLES · EARRINGS · NECKLACES · HAIR CLIPS tabs (show ALL and EARRINGS) | ● | ● | ○ | ● |
+| 10 | **Item detail** ("now playing" card) | View · edit · delete confirmation · outfit "recipe" card | ● | ● | ○ | ● |
+| 11 | **Add item: choose photo** | Camera or gallery; several at once on iPad and Mac (drag and drop on Mac) | ● | ● | ○ | ● |
+| 12 | **Add item: cut-out preview** | Success · cut-out failed (retry) · crop in close for jewellery | ● | ○ | ○ | ○ |
+| 13 | **Add item: category and subcategory** | Four big buttons, then subcategory | ● | ○ | ○ | ○ |
+| 14 | **Add item: colour, pattern, name, vibe** | Auto colour suggested | ● | ○ | ○ | ○ |
+| 15 | **Add item: saved** | "Saved" with an "add another" button | ● | ○ | ○ | ● |
+| 16 | **Save look** | Pick a cover style (magazine · album · newspaper) and a title | ● | ● | ○ | ● |
+| 17 | **Saved looks** (lookbook) | A wall of mixed covers | ● | ● | ● | ● |
+| 18 | **Look detail** | Full cover in each style · album tracklist "back" · "wear this again" loads it into the Closet | ● | ● | ○ | ● |
+| 19 | **Empty closet** (first run) | Bare butterfly corkboard | ● | ○ | ○ | ● |
+| 20 | **Empty category page** | E.g. no hair clips yet | ● | ○ | ○ | ○ |
+| 21 | **No saved looks yet** | Empty lookbook | ● | ○ | ○ | ○ |
+| 22 | **Settings** (small) | Light/dark mode, my vibe tags (add, rename, remove), sign out | ● | ○ | ○ | ● |
+| 23 | **Errors** | Couldn't save (offline) · couldn't sync · photo too large | ● | ○ | ○ | ○ |
+
+**Navigation (show how it works on each device)**
+- **iPhone:** a bottom tab bar: Closet · Wardrobe · Looks · + (add). Category pages open from the Closet's category strip or the Wardrobe chips. Settings sits behind a small icon in the title strip.
+- **iPad:** the same tab bar in portrait. In landscape the tabs can move to a slim side rail.
+- **MacBook Air:** the computer window's own menu along the title strip (Closet · Wardrobe · Looks · Add), like an old desktop app. Category pages open as the window's content. Keyboard: arrows flip the active reel, Space runs Dress me, S saves the look.
+
+**Also hand back**
+
+1. **A component sheet:** window chrome, title bar, bevelled buttons (default, pressed, disabled), reel with lock, neon verdict sign, filter chips, subcategory tabs, tab bar and side rail, magazine cut-out treatment, magazine, album and newspaper cover cards, "now playing" item card, music-player reel controls, Polaroid and binder clip, wire grid, spinning records (pink and black), cherry icons, red tape, sticky note, comic burst.
+2. **Tokens:** final colours (light and dark), type scale for each device, spacing, radii, shadows and the grain or texture approach, so the build can match exactly.
+3. **A short prototype** linking the main flow: boot → Closet → Dress me → MATCH → Save look → Looks.
 
 Use placeholder cut-outs that look like real floor photos: a tee, a top, jeans, a mini skirt, sneakers, heels, a pair of earrings, a necklace, a stack of bangles and a hair clip.
 
