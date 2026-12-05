@@ -61,17 +61,22 @@ The actual pins are saved in the `moodboard/` folder next to this file. Look at 
 
 | Pin | Your pin | Where it goes in the app |
 |---|---|---|
-| <img src="moodboard/red-vinyl.jpg" width="140"> | Red vinyl record | Spins while "Dress me" shuffles the outfit |
-| <img src="moodboard/love-sick-neon.jpg" width="140"> | "love sick" neon sign | MATCH! glows pink and MISMATCH! flickers red, like that sign |
+| <img src="moodboard/red-vinyl.jpg" width="140"> <img src="moodboard/black-red-vinyl.jpg" width="140"> <img src="moodboard/pink-heart-vinyl.jpg" width="140"> | Red, black and pink vinyl | Spins while "Dress me" shuffles the outfit. Pink record on light screens, black-and-red on dark. |
+| <img src="moodboard/love-sick-neon.jpg" width="140"> <img src="moodboard/glitch-neon-spider.jpg" width="140"> | "love sick" neon sign, glitchy neon logo | MATCH! glows pink and MIS-MATCH! flickers red with a quick glitch, like these two |
+| <img src="moodboard/music-player-collage.jpg" width="140"> <img src="moodboard/music-card-collage-red.jpg" width="140"> | Music player and song-card collages | The rewind, play and forward buttons under each reel look like a music player. The item detail card looks like a "now playing" card, with the piece as the cover art. |
 | <img src="moodboard/vogue-red-lips.jpg" width="140"> | Vogue red-lips covers | Saved looks as magazine covers; the app name styled as a masthead |
-| <img src="moodboard/album-poster-red.jpg" width="140"> <img src="moodboard/album-poster-pink.jpg" width="140"> <img src="moodboard/album-tracklist.jpg" width="140"> | Album posters | Saved looks as album covers, with your pieces listed like a tracklist. Also the source for the condensed poster type and the grain. |
+| <img src="moodboard/newspaper-life-is-better-in-pink.jpg" width="140"> | "The New York Press" pink newspaper | A third cover style for saved looks: a newspaper front page with a big serif headline, e.g. "Life is better in this fit" |
+| <img src="moodboard/album-poster-red.jpg" width="140"> <img src="moodboard/album-poster-pink.jpg" width="140"> <img src="moodboard/poster-hardstone-tracklist.jpg" width="140"> <img src="moodboard/poster-bw-tracklist.jpg" width="140"> <img src="moodboard/album-tracklist.jpg" width="140"> | Album posters with tracklists | Saved looks as album covers, with your pieces listed like a tracklist. Also the source for the condensed poster type, grain and photocopy texture. |
+| <img src="moodboard/poster-big-serif-overlap.jpg" width="140"> <img src="moodboard/poster-pink-blur-type.jpg" width="140"> | Big serif type over photos, blurred pink type | Big headings: huge serif words overlapping the outfit, sometimes blurred in pink, e.g. on the Looks screen and the boot screen |
 | <img src="moodboard/clipped-photo-wall.jpg" width="140"> | Photos clipped on a string | Wardrobe on desktop: your clothes hang on strings with clips |
 | <img src="moodboard/butterfly-collage.jpg" width="140"> | Butterfly photo collage | Empty closet: a butterfly outline waiting for your first pieces |
-| <img src="moodboard/kiss-print.jpg" width="140"> | Kiss-print pattern | Background behind the computer |
+| <img src="moodboard/kiss-print.jpg" width="140"> <img src="moodboard/red-lipstick-collage.jpg" width="140"> | Kiss prints and red lipstick | The kiss-print pattern behind the computer (the side panels). Lipstick and handwritten notes as small details. |
+| <img src="moodboard/red-gingham-cherries-collage.jpg" width="140"> <img src="moodboard/pink-cherry-collage.jpg" width="140"> | Cherries, red gingham, pink cherry collage | Cherries as the app's little icon motif (favicon, loading dots, the lock on a reel). Red gingham as a texture on one or two surfaces, e.g. the tab bar. Sticky notes for notes on an item. |
+| <img src="moodboard/comic-collage-pow.jpg" width="140"> | Comic collage | Comic speech bubbles and "POW"-style bursts for the fun moments, e.g. a MIS-MATCH burst. Use the style only, no comic characters. |
 | <img src="moodboard/literally-just-a-girl.jpg" width="140"> <img src="moodboard/girls-just-wanna-have-fun.jpg" width="140"> <img src="moodboard/strawberry-daiquiri.jpg" width="140"> | Script posters | Small stickers and the app's voice ("literally just a girl") |
-| <img src="moodboard/evil-eye.jpg" width="140"> | Evil-eye charm | A tiny charm on the Save button |
 | <img src="moodboard/lilies.jpg" width="140"> <img src="moodboard/candles-blush-beauty.jpg" width="140"> <img src="moodboard/pink-beauty.jpg" width="140"> | Lilies, candles, blush beauty | The soft pink panels inside the screen |
-| <img src="moodboard/affirmation-confidence.jpg" width="140"> <img src="moodboard/affirmation-solo-dates.jpg" width="140"> | Affirmation cards | Titles for saved looks ("Solo date") |
+| <img src="moodboard/affirmation-confidence.jpg" width="140"> <img src="moodboard/affirmation-solo-dates.jpg" width="140"> <img src="moodboard/champagne-serif-affirmation.jpg" width="140"> | Affirmation cards and serif quotes on photos | Titles for saved looks ("Solo date") and short serif lines over photos |
+| <img src="moodboard/burgundy-luxury-collage.jpg" width="140"> <img src="moodboard/gossip-girl-limo.jpg" width="140"> | Dark burgundy luxury collage, Gossip Girl night out | The mood for dark mode: deep burgundy, gold and night-out glamour. Dark mode is optional for v1, but design the Closet screen in it too. |
 
 ### Where this comes from (my two Pinterest boards)
 
@@ -89,7 +94,7 @@ Overview screenshots of both boards (the latest pins on each):
 - A red kiss-print pattern, Blair Waldorf, and magazine cut-outs pinned to the wall.
 
 **Vision Board 2025.** This is the softness and the "that girl" mood.
-- Blush pink and neutral photos: lilies, candles, an evil-eye charm, pink beauty products.
+- Blush pink and neutral photos: lilies, candles, pink beauty products.
 - Solo dates, travel (a plane window, a stadium concert, sky lanterns), and a laptop and city-view career life.
 - Clean serif affirmation cards: "Confidence", "Solo Dates", "I got the job I wanted."
 
