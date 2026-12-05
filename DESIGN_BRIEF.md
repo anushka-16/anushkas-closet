@@ -36,7 +36,11 @@ The first image is a close-up of the real screen from the film. The second shows
 
 <img src="references/my-cher-stills/browse-then-dressed-sequence.jpg" width="320">
 
-This third still is a sequence from the film: browsing a top and skirt, Cher at the computer in her room, then the finished outfit shown on a full-length photo of her with **AUTO DRESS** and **DRESS ME** buttons. My own stills are in `references/my-cher-stills/`. Read every image in that folder.
+This third still is a sequence from the film: browsing a top and skirt, Cher at the computer in her room, then the finished outfit shown on a full-length photo of her with **AUTO DRESS** and **DRESS ME** buttons. <img src="references/my-cher-stills/plaid-set-browse-and-dressed.jpg" width="320">
+
+This fourth still is the clearest view of the screen: the yellow plaid blazer and skirt browsed as a matching set (top) and the same outfit dressed on her (bottom). Use it for exact button positions, the title strip and the category strip.
+
+My own stills are in `references/my-cher-stills/`. Read every image in that folder.
 
 What to keep from it:
 - **Layout:** a title strip at the top ("CHER'S WARDROBE", plus a field naming the collection, "FALL FASHIONS"). A centre column shows the **top above the bottom**. Patterned panels fill both sides, and a strip of category words runs along the bottom ("SHOES  JEWELRY  SCARVES  PANTYHOSE  UNDERWEAR  PANTS  SWEATERS  MORE").
