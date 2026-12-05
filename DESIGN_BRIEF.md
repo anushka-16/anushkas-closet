@@ -91,14 +91,21 @@ Overview screenshots of both boards (the latest pins on each):
 - Vogue covers with red lips, red vinyl and records.
 - A pink-and-red neon "love sick" sign.
 - Script-type posters: "I'm literally just a girl", "Girls just wanna have fun", "Strawberry Daiquiri".
-- A red kiss-print pattern, Blair Waldorf, and magazine cut-outs pinned to the wall.
+- A red kiss-print pattern, red lipstick and handwritten notes, Blair Waldorf, and magazine cut-outs pinned to the wall.
+- Vinyl in three colours: cherry red, black with red, and pink with tiny hearts.
+- Music-player and song-card collages: play buttons, progress bars, tracklists and red tape.
+- Posters with tracklists, black-and-white photocopy grain, huge serif words overlapping photos, and blurred pink type.
+- A pink newspaper front page ("The New York Press") with a big italic serif headline.
+- Cherries, red gingham and a pink collage with lip gloss, Cherry Coke and sticky notes.
+- Comic collage with "POW" bursts and speech bubbles, and a glitchy neon logo.
+- A dark burgundy luxury collage (red car, Vogue, champagne, gold) and a Gossip Girl night-out mood.
 
 **Vision Board 2025.** This is the softness and the "that girl" mood.
 - Blush pink and neutral photos: lilies, candles, pink beauty products.
 - Solo dates, travel (a plane window, a stadium concert, sky lanterns), and a laptop and city-view career life.
-- Clean serif affirmation cards: "Confidence", "Solo Dates", "I got the job I wanted."
+- Clean serif affirmation cards: "Confidence", "Solo Dates", "I got the job I wanted." Also short serif lines set over photos, like the champagne pin.
 
-**How to mix them:** the Room Decor board sets the frame, palette and type (bold, red, poster-like). The Vision Board sets the softer surfaces: blush panels, the soft glow, the affirmation-card serif. Bold outside, soft inside.
+**How to mix them:** the Room Decor board sets the frame, palette and type (bold, red, poster-like). The Vision Board sets the softer surfaces: blush panels, the soft glow, the affirmation-card serif. Bold outside, soft inside. The burgundy collage sets the dark mode.
 
 ---
 
@@ -114,14 +121,17 @@ Overview screenshots of both boards (the latest pins on each):
 | `ink` | Text, outlines, desktop background | #151014 |
 | `paper` | Collage paper behind cut-outs | an off-white with slight pink |
 | `chrome` | Retro window frame and bevels | a cool silver-grey |
+| `burgundy` | Dark mode background and deep panels, from the burgundy luxury collage | a deep wine red |
+| `gold` | Small luxe details in dark mode only: a thin rule, the record label, a masthead underline | a muted antique gold |
+| `newsprint` | Background of the newspaper cover style | a pale pink newsprint |
 | `match` / `mismatch` | Verdict neon. MATCH glows hot pink, MISMATCH flickers cherry red. Both come from the "love sick" neon sign. | from the palette above |
 
-Light and dark: the phone layout can stay light (blush). The desktop layout can sit on an ink "bedroom wall" background with posters around the computer window. A dark mode is optional for v1.
+Light and dark: light mode is blush and cherry (the pink pins). Dark mode is burgundy, ink and gold (the burgundy luxury collage and the black-and-red vinyl). Design the Closet screen in both. The rest of the screens can be light only for v1.
 
 ### Type (three roles)
 
 - **System / screen:** a pixel or bitmap face for anything the "computer" says: labels, reel names, the verdict, counters. For example VT323 or Pixelify Sans.
-- **Display:** a high-contrast fashion serif for the Vogue-masthead moments, such as the app name and saved-look titles. For example Bodoni Moda or Playfair Display.
+- **Display:** a high-contrast fashion serif for the Vogue-masthead and newspaper-headline moments, such as the app name and saved-look titles. Use it huge and overlapping photos, like the "not like us" poster, and sometimes motion-blurred in pink, like the "deja vu" poster. Its italic is for newspaper headlines. For example Bodoni Moda or Playfair Display.
 - **Poster accents:** a heavy condensed sans for album-cover-style labels and big verdict words. For example Anton or Bebas Neue. Optionally, one script face for small "literally just a girl"-style stickers.
 
 Use fonts from Google Fonts only (that's all the build can load).
@@ -133,6 +143,12 @@ Use fonts from Google Fonts only (that's all the build can load).
 - Desktop background: a cherry or ink wall with the kiss-print pattern and a few collage scraps (torn paper, tape). Draw these as original shapes. Don't use the actual posters or artist photos.
 - Neon glow in hot pink and cherry, taken from the "love sick" sign, on the verdict and the "Dress me" button.
 - The computer's bevelled buttons stay true to Cher's machine. They get press animations, but not a modern restyle.
+- Black-and-white photocopy grain on album-cover elements, like the tracklist posters.
+- Red tape strips holding cut-outs and cards in place, like the music-player collage.
+- Cherries as the app's small icon: favicon, loading dots, the lock on a reel.
+- Red gingham as a texture on one or two surfaces only, e.g. the tab bar.
+- Sticky notes for any note I write on an item.
+- Comic speech bubbles and "POW"-style bursts for a few fun moments. Use the style only, no comic characters.
 
 ---
 
@@ -166,32 +182,35 @@ The window holds four stacked reels:
 
 Each reel:
 - Swipe left or right on phone and iPad; arrow buttons and keyboard arrows on desktop.
-- A small pixel counter such as `03 / 14`.
+- Rewind, play and fast-forward buttons, as on Cher's screen, styled like a music player's controls (from the music-player collages). Play opens the item's detail card.
+- A small pixel counter such as `03 / 14`, shown like a track number.
 - A lock toggle. A locked piece stays put when I hit "Dress me".
 - A "skip" state (none), e.g. no accessory today.
 
 Below the reels:
 - **Dress me**: a red record spins while all unlocked reels shuffle, then lands on a combination.
-- **Verdict**: **MATCH!** or **MIS-MATCH!** appears in the film's banner shape, lit like the "love sick" neon sign, after each change, like the "love sick" sign.
-- **Save look**: heart or camera button.
+- **Verdict**: **MATCH!** or **MIS-MATCH!** appears after each change in the film's banner shape, lit like the "love sick" neon sign. MIS-MATCH! also gets a quick glitch, like the neon spider logo, and can pop with a small comic "POW" burst.
+- **Save look**: a heart button with a cherry charm.
 
 **Phone layout (iPhone 17, 402pt wide):**
 
 ```
 ┌──────────────────────────────┐
-│ ▣ MY_CLOSET.EXE        ─ □ × │  ← cherry title bar
+│ ANUSHKA'S WARDROBE  [DATE NIGHT]│  ← title strip + vibe field
 ├──────────────────────────────┤
-│  TOPS           ◀  03/14  ▶ 🔒│
+│  TOPS        ◀◀  ▶  ▶▶ 03/14 🍒│  ← player controls, cherry lock
 │        [ top cut-out ]       │
-│  BOTTOMS        ◀  05/09  ▶ 🔒│
+│  BOTTOMS     ◀◀  ▶  ▶▶ 05/09 🍒│
 │       [ bottom cut-out ]     │
-│  SHOES          ◀  02/06  ▶ 🔒│
+│  SHOES       ◀◀  ▶  ▶▶ 02/06 🍒│
 │       [ shoes ]   [ acc. ]   │  ← accessory sits beside shoes
 ├──────────────────────────────┤
 │        M A T C H !           │  ← verdict as a neon sign
-│  [ ♥ SAVE ]   [ DRESS ME ✦ ] │
+│ [BROWSE]  [♥ SAVE]  [DRESS ME] │  ← bevelled, like the film
 ├──────────────────────────────┤
-│ Closet │ Wardrobe │ Looks │ + │  ← bottom tab bar
+│ TOPS·BOTTOMS·SHOES·ACC  │ MORE │  ← category strip
+├──────────────────────────────┤
+│ Closet │ Wardrobe │ Looks │ + │  ← tab bar, red gingham
 └──────────────────────────────┘
 ```
 
@@ -210,7 +229,7 @@ Below the reels:
 
 ### 5.3 Wardrobe: everything I own
 - A grid of cut-out items with filter chips: Tops, Bottoms, Shoes, Accessories, plus colour.
-- Tap an item to open its detail card: photo, name, category, colour, pattern, and a vibe tag (e.g. college, date night, work, party). Edit and delete live here.
+- Tap an item to open its detail card, styled as a "now playing" card like the song-card collages. The piece is the cover art, the name is the song title, and the category and vibe sit where the artist and album would. It also shows colour, pattern, a sticky-note for notes, and edit and delete.
 - Phone: 2 columns, each item with a small clip at the top.
 - iPad: 3 columns in portrait, 4 in landscape, with the clip detail.
 - Desktop: items hang on strings with clips, rows of them, like the clipped-photo wall on my board.
@@ -230,7 +249,8 @@ Below the reels:
 ### 5.5 Saved looks (lookbook)
 - Each saved outfit becomes a cover, and I pick the style when saving:
   - **Magazine cover:** a Vogue-style masthead, the outfit in the middle, and a title in the affirmation-card serif ("Solo date", "Monday office").
-  - **Album cover:** condensed poster type with grain, and the pieces listed as a tracklist on the back.
+  - **Album cover:** condensed poster type with photocopy grain, and the pieces listed as a tracklist, like the Hardstone and black-and-white tracklist posters.
+  - **Newspaper front page:** pink newsprint, a masthead and a big italic serif headline about the look, like "The New York Press" pin.
 - Phone: a vertical feed or 2-column grid. iPad: 3–4 covers per row. Desktop: a wall of covers.
 - Tap a look to load it back into the Closet.
 
@@ -246,9 +266,9 @@ Below the reels:
 
 Pick a few strong moments rather than animating everything:
 - **Reel change:** a quick flip, like Cher scrolling through her clothes on the computer.
-- **Dress me:** a red record spins while the reels shuffle, then the reels stop one after another, top to bottom.
-- **Verdict:** the neon sign flickers on. MATCH glows steady pink, MISMATCH buzzes and flickers red.
-- **Save look:** the outfit drops onto a magazine or album cover, then moves to the Looks tab.
+- **Dress me:** a record spins while the reels shuffle (pink with hearts in light mode, black with red in dark mode), then the reels stop one after another, top to bottom.
+- **Verdict:** the neon sign flickers on. MATCH glows steady pink, MIS-MATCH buzzes, flickers red and glitches for a split second.
+- **Save look:** the outfit drops onto a magazine or album cover, held on with a strip of red tape, then moves to the Looks tab.
 - **Boot screen:** a pixel progress bar and the record spinning up.
 - Respect "reduce motion": swap these for simple fades.
 
@@ -269,10 +289,10 @@ Short, playful, a bit sassy, in the voice of the script posters on my board. Exa
 
 ## 8. What I need back from Claude Design
 
-1. **iPhone 17 frames (402 × 874)** for: Boot, Closet (default, spinning, MATCH, MISMATCH), Wardrobe, Item detail, Add item (each step), Saved looks, Empty closet.
+1. **iPhone 17 frames (402 × 874)** for: Boot, Closet (default, spinning, MATCH, MIS-MATCH, and the same four in dark mode), Wardrobe, Item detail, Add item (each step), Saved looks, Empty closet.
 2. **iPad 10.2" frames**: portrait (810 × 1080) and landscape (1080 × 810) for Closet, Wardrobe, Add item and Saved looks.
 3. **Desktop frames (1440 × 900)** for: Closet, Wardrobe, Add item dialog, Saved looks.
-4. **A component sheet:** window chrome, title bar, bevelled buttons (default, pressed, disabled), reel with lock, neon verdict sign, filter chips, tab bar, magazine cut-out treatment, magazine cover and album cover cards, clip and string, spinning record.
+4. **A component sheet:** window chrome, title bar, bevelled buttons (default, pressed, disabled), reel with lock, neon verdict sign, filter chips, tab bar, magazine cut-out treatment, magazine, album and newspaper cover cards, "now playing" item card, music-player reel controls, clip and string, spinning records (pink and black), cherry icons, red tape, sticky note, comic burst.
 5. **Tokens:** final colours, type scale, spacing, radii, shadows and the grain or texture approach, so the build can match exactly.
 
 Use placeholder clothing cut-outs that look like real floor photos (a tee, jeans, a mini skirt, sneakers, heels, a shoulder bag, sunglasses).
