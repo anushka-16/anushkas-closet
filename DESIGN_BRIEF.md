@@ -22,24 +22,25 @@ Two sources only:
 1. **Cher's computer (from the film):** the old computer window, title bar, chunky bevelled buttons, pixel type on the screen, flipping through clothes, and the match/mismatch verdict.
 2. **My boards:** the colours, fonts, textures, decorations, motion ideas and copy.
 
-**Rule for the designer:** don't add decorations, motifs or styles that come from neither source. Nothing from generic "Clueless merch" either: no yellow plaid, no 90s clip art. If an idea isn't in the table below, leave it out.
+**Rule for the designer:** don't add decorations, motifs or styles that come from neither source. Nothing from generic "Clueless merch" either: no yellow plaid, no 90s clip art. If an idea isn't in the pin references below, leave it out.
 
-### Board-to-design map
+### Pin references
 
-| Pin on my board | Where it goes in the app |
-|---|---|
-| Cherry-red vinyl and record player | The "Dress me" loading moment: a spinning red record |
-| "love sick" neon sign in pink and red | The verdict: MATCH! and MISMATCH! light up as a neon sign that flickers on |
-| Vogue covers with red lips | Saved looks shown as magazine covers; the app name set as a masthead |
-| Album-cover posters (Travis Scott, Carti, Metro Boomin, Don Toliver): condensed type, grain, collage | Big headings, the poster type and the grain texture; saved looks can also be shown as album covers |
-| Album tracklists on those posters | Each saved look lists its pieces like a tracklist: "01 White baby tee, 02 Black mini…" |
-| Photos clipped on a string with flowers | The Wardrobe on desktop: items hang on a string with little clips |
-| Butterfly-shaped photo collage on a wall | The empty-closet screen: a butterfly outline waiting to be filled with your pieces |
-| Red kiss-print pattern | A background pattern behind the computer window and on the boot screen |
-| "I'm literally just a girl", "Girls just wanna have fun", "Strawberry Daiquiri" script posters | Small script stickers and the app's voice |
-| Evil-eye charm | A tiny charm on the "Save look" button |
-| Lilies, candles, pink beauty products (Vision Board) | The soft blush panels inside the computer screen; a candle glow on the active reel |
-| Serif affirmation cards: "Confidence", "Solo Dates" (Vision Board) | Titles for saved looks ("Solo date", "Monday office") in a clean serif |
+The actual pins are saved in the `moodboard/` folder next to this file. Look at every image before designing: match their colours, type and textures, not just the descriptions.
+
+| Pin | Your pin | Where it goes in the app |
+|---|---|---|
+| <img src="moodboard/red-vinyl.jpg" width="140"> | Red vinyl record | Spins while "Dress me" shuffles the outfit |
+| <img src="moodboard/love-sick-neon.jpg" width="140"> | "love sick" neon sign | MATCH! glows pink and MISMATCH! flickers red, like that sign |
+| <img src="moodboard/vogue-red-lips.jpg" width="140"> | Vogue red-lips covers | Saved looks as magazine covers; the app name styled as a masthead |
+| <img src="moodboard/album-poster-red.jpg" width="140"> <img src="moodboard/album-poster-pink.jpg" width="140"> <img src="moodboard/album-tracklist.jpg" width="140"> | Album posters | Saved looks as album covers, with your pieces listed like a tracklist. Also the source for the condensed poster type and the grain. |
+| <img src="moodboard/clipped-photo-wall.jpg" width="140"> | Photos clipped on a string | Wardrobe on desktop: your clothes hang on strings with clips |
+| <img src="moodboard/butterfly-collage.jpg" width="140"> | Butterfly photo collage | Empty closet: a butterfly outline waiting for your first pieces |
+| <img src="moodboard/kiss-print.jpg" width="140"> | Kiss-print pattern | Background behind the computer |
+| <img src="moodboard/literally-just-a-girl.jpg" width="140"> <img src="moodboard/girls-just-wanna-have-fun.jpg" width="140"> <img src="moodboard/strawberry-daiquiri.jpg" width="140"> | Script posters | Small stickers and the app's voice ("literally just a girl") |
+| <img src="moodboard/evil-eye.jpg" width="140"> | Evil-eye charm | A tiny charm on the Save button |
+| <img src="moodboard/lilies.jpg" width="140"> <img src="moodboard/candles-blush-beauty.jpg" width="140"> <img src="moodboard/pink-beauty.jpg" width="140"> | Lilies, candles, blush beauty | The soft pink panels inside the screen |
+| <img src="moodboard/affirmation-confidence.jpg" width="140"> <img src="moodboard/affirmation-solo-dates.jpg" width="140"> | Affirmation cards | Titles for saved looks ("Solo date") |
 
 ### Where this comes from (my two Pinterest boards)
 
