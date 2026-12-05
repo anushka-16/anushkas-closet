@@ -62,14 +62,14 @@ The actual pins are saved in the `moodboard/` folder next to this file. Look at 
 | Pin | Your pin | Where it goes in the app |
 |---|---|---|
 | <img src="moodboard/red-vinyl.jpg" width="140"> <img src="moodboard/black-red-vinyl.jpg" width="140"> <img src="moodboard/pink-heart-vinyl.jpg" width="140"> | Red, black and pink vinyl | Spins while "Dress me" shuffles the outfit. Pink record on light screens, black-and-red on dark. |
-| <img src="moodboard/love-sick-neon.jpg" width="140"> <img src="moodboard/glitch-neon-spider.jpg" width="140"> | "love sick" neon sign, glitchy neon logo | MATCH! glows pink and MIS-MATCH! flickers red with a quick glitch, like these two |
+| <img src="moodboard/love-sick-neon.jpg" width="140"> <img src="moodboard/glitch-neon-spider.jpg" width="140"> | "love sick" neon sign, glitchy neon logo | MATCH! glows in the sign's violet and MIS-MATCH! flickers in its orange-red, with a quick glitch, like these two |
 | <img src="moodboard/music-player-collage.jpg" width="140"> <img src="moodboard/music-card-collage-red.jpg" width="140"> | Music player and song-card collages | The rewind, play and forward buttons under each reel look like a music player. The item detail card looks like a "now playing" card, with the piece as the cover art. |
 | <img src="moodboard/vogue-red-lips.jpg" width="140"> | Vogue red-lips covers | Saved looks as magazine covers; the app name styled as a masthead |
 | <img src="moodboard/newspaper-life-is-better-in-pink.jpg" width="140"> | "The New York Press" pink newspaper | A third cover style for saved looks: a newspaper front page with a big serif headline, e.g. "Life is better in this fit" |
 | <img src="moodboard/album-poster-red.jpg" width="140"> <img src="moodboard/album-poster-pink.jpg" width="140"> <img src="moodboard/poster-hardstone-tracklist.jpg" width="140"> <img src="moodboard/poster-bw-tracklist.jpg" width="140"> <img src="moodboard/album-tracklist.jpg" width="140"> | Album posters with tracklists | Saved looks as album covers, with your pieces listed like a tracklist. Also the source for the condensed poster type, grain and photocopy texture. |
 | <img src="moodboard/poster-big-serif-overlap.jpg" width="140"> <img src="moodboard/poster-pink-blur-type.jpg" width="140"> | Big serif type over photos, blurred pink type | Big headings: huge serif words overlapping the outfit, sometimes blurred in pink, e.g. on the Looks screen and the boot screen |
-| <img src="moodboard/clipped-photo-wall.jpg" width="140"> | Photos clipped on a string | Wardrobe on desktop: your clothes hang on strings with clips |
-| <img src="moodboard/butterfly-collage.jpg" width="140"> | Butterfly photo collage | Empty closet: a butterfly outline waiting for your first pieces |
+| <img src="moodboard/clipped-photo-wall.jpg" width="140"> | White wire grid with Polaroids and hanging dried flowers | Wardrobe on desktop: your clothes as Polaroids clipped to a white wire grid, with dried flowers hanging below |
+| <img src="moodboard/butterfly-collage.jpg" width="140"> | Butterfly-shaped corkboard covered in pinned flyers | Empty closet: an empty dark butterfly corkboard where your first pieces get pinned |
 | <img src="moodboard/kiss-print.jpg" width="140"> <img src="moodboard/red-lipstick-collage.jpg" width="140"> | Kiss prints and red lipstick | The kiss-print pattern behind the computer (the side panels). Lipstick and handwritten notes as small details. |
 | <img src="moodboard/red-gingham-cherries-collage.jpg" width="140"> <img src="moodboard/pink-cherry-collage.jpg" width="140"> | Cherries, red gingham, pink cherry collage | Cherries as the app's little icon motif (favicon, loading dots, the lock on a reel). Red gingham as a texture on one or two surfaces, e.g. the tab bar. Sticky notes for notes on an item. |
 | <img src="moodboard/comic-collage-pow.jpg" width="140"> | Comic collage | Comic speech bubbles and "POW"-style bursts for the fun moments, e.g. a MIS-MATCH burst. Use the style only, no comic characters. |
@@ -77,6 +77,107 @@ The actual pins are saved in the `moodboard/` folder next to this file. Look at 
 | <img src="moodboard/lilies.jpg" width="140"> <img src="moodboard/candles-blush-beauty.jpg" width="140"> <img src="moodboard/pink-beauty.jpg" width="140"> | Lilies, candles, blush beauty | The soft pink panels inside the screen |
 | <img src="moodboard/affirmation-confidence.jpg" width="140"> <img src="moodboard/affirmation-solo-dates.jpg" width="140"> <img src="moodboard/champagne-serif-affirmation.jpg" width="140"> | Affirmation cards and serif quotes on photos | Titles for saved looks ("Solo date") and short serif lines over photos |
 | <img src="moodboard/burgundy-luxury-collage.jpg" width="140"> <img src="moodboard/gossip-girl-limo.jpg" width="140"> | Dark burgundy luxury collage, Gossip Girl night out | The mood for dark mode: deep burgundy, gold and night-out glamour. Dark mode is optional for v1, but design the Closet screen in it too. |
+
+### Make each reference look exactly like the pin
+
+**This matters more than anything else in the brief.** When a pin is used, the screen element should look like that pin: the same materials, colours, details and finish. Something that just has the same idea isn't enough. Open each image and match it. If something can't be matched exactly, get as close as possible and note what's different.
+
+Draw everything as original artwork in the style of the pin. Never use the actual photos, artist faces, album art, brand logos or comic characters.
+
+**Spinning records** (`red-vinyl`, `black-red-vinyl`, `pink-heart-vinyl`)
+- **Red record:** translucent cherry-red vinyl. You can see light through it, with a glossy highlight sweeping across. Fine concentric grooves, a small pale label with tiny curved text, and a silver tonearm with a black headshell on a silver turntable.
+- **Black record:** glossy black vinyl with visible groove rings, a red label with red serif lettering, and a dark matte turntable.
+- **Pink record:** a soft dusty-pink record with tiny dark hearts scattered across it, a cream label, and a chrome tonearm with a heart-shaped headshell.
+- **All three:** they should feel physical. They spin at record speed with the highlight staying still while the grooves turn, and the tonearm lowers onto the record before it starts.
+
+**Neon verdict** (`love-sick-neon`, `glitch-neon-spider`)
+- Real neon tubes: rounded glass strokes with a white-hot core and a wide coloured glow bleeding onto a dark wall.
+- MATCH uses the sign's violet tube colour. MIS-MATCH uses the orange-red script colour.
+- The words keep the film's banner layout (wide, centred, pixel caps). Draw them as tubes, with the small dark gaps where neon letters connect.
+- The glitch on MIS-MATCH copies the spider logo: RGB channels split into magenta, cyan and yellow, with jagged horizontal slices offset for a few frames.
+- Optional: a strand of pink tinsel under the banner, as under the sign.
+
+**Magazine cover** (`vogue-red-lips`)
+- A tall black high-contrast serif masthead across the top, with tight letter spacing.
+- Behind everything, a faded background of dense newspaper text.
+- The outfit cut-outs sit where the lips are, with glossy, high-shine highlights.
+- Small details: a barcode bottom right, a boxed "LIMITED EDITION" label, and a block of stacked, rotated serif letters bottom left.
+- Red, black and newsprint grey only.
+
+**Newspaper cover** (`newspaper-life-is-better-in-pink`)
+- A pale pink newsprint page with a thin black frame.
+- A blackletter-style masthead ("The New York Press" style; name it after me), a small ear box top left, a dateline under a rule, and a little barcode.
+- A huge black italic serif headline over three or four lines, with the outfit overlapping it the way the pink heels do.
+- A short body column in small serif under a subheading.
+
+**Album cover with tracklist** (`album-poster-pink`, `album-poster-red`, `poster-hardstone-tracklist`, `poster-bw-tracklist`, `poster-big-serif-overlap`, `poster-pink-blur-type`)
+- **Duotone photo:** one strong colour wash with crushed blacks, magenta-pink (Travis poster) or red-orange (Carti poster).
+- **Logo type:** chrome or graffiti-style lettering at the top, or tall condensed serif caps.
+- **Tracklist:** small, numbered and left-aligned in a narrow column ("1. White baby tee 2. Black mini…"). Add a tiny black-and-white advisory-style label in a corner; make our own wording, don't copy the real logo.
+- **Black-and-white variant** (`poster-bw-tracklist`): high-contrast photocopy grain, a torn-paper border, a boxed tracklist on the right, and a small film-strip row along the bottom.
+- **Big-serif variant:** huge serif words in cream behind and in front of the outfit, overlapping it (`poster-big-serif-overlap`). Or blurred hot-pink serif on black with a motion smear (`poster-pink-blur-type`).
+
+**Music player controls and "now playing" card** (`music-player-collage`, `music-card-collage-red`, `album-tracklist`)
+- Copy a phone music app's UI as it appears in these collages:
+  - A rounded grey "Play" pill and a "Shuffle" pill.
+  - A numbered track list with thin dividers.
+  - A mini-player bar with rewind, pause and forward icons.
+  - A tab bar along the bottom.
+- Collaged on top: cream paper, ransom-note text strips (white type on black boxes), a strip of red tape with a white label, and a CD or vinyl peeking out.
+- The "now playing" item card: a square cover (the clothing cut-out), a song-title line (the item name), an artist line (the category and vibe), a thin progress bar and the three controls.
+
+**Kiss print and red lipstick** (`kiss-print`, `red-lipstick-collage`)
+- Real lipstick prints, not drawn lip icons: deep brick-red marks with the cracked, streaky texture of real lips pressed on paper, the edges fading out.
+- Packed close and overlapping at slight angles on cream paper.
+- On the side panels they repeat as a seamless pattern.
+- Small extras from the lipstick collage: a gold lipstick tube, a cursive handwritten note in red ink, and a torn book page.
+
+**Wire grid Wardrobe** (`clipped-photo-wall`)
+- A thin white metal wire grid with square cells, on a warm off-white wall.
+- Each item is a white-bordered Polaroid (wider bottom margin) held with a tiny black binder clip.
+- Fresh and dried flowers (pink gerberas, white daisies, small greenery) tucked into the grid. Dried flowers hang upside down below on thin threads at different lengths.
+
+**Butterfly corkboard** (`butterfly-collage`)
+- A butterfly-shaped board in very dark brown-burgundy felt or cork, mounted in a room corner.
+- In the pin it's covered in flyers, tickets, stickers, small black-and-white prints and a gingerbread charm, pinned at casual angles.
+- In the empty state the board is bare, with two or three pins waiting. As I add items, they pin onto it.
+
+**Script posters** (`literally-just-a-girl`, `girls-just-wanna-have-fun`, `strawberry-daiquiri`)
+- **"Literally just a girl" frame:** baby-pink background, a hand-drawn wavy ribbon border in deep red, a bow tied at the top centre, and a soft deep-red script. Use this frame for stickers and small cards.
+- **"Girls just wanna have fun" type:** chunky rounded 70s bubble letters in bright pink on pale pink, tightly stacked.
+- **Strawberry Daiquiri tin sign:** a vintage metal sign with rounded corners and rust worn into the edges. Small caps header "COCKTAIL" with a number ("003"), a recipe list in condensed caps, little four-point sparkle stars, then a pink script word over a bubble display word. Use this for the outfit "recipe" on the item or look detail ("1 white baby tee, 1 black mini…").
+
+**Cherries, gingham and the pink collage** (`red-gingham-cherries-collage`, `pink-cherry-collage`)
+- **Cherries:** two glossy dark-red cherries on a joined stem, with a white highlight dot on each.
+- **Gingham:** deep red and maroon checks with soft edges, slightly worn.
+- **Pink collage details:**
+  - A pale yellow sticky note with handwriting.
+  - A ring-pull can top.
+  - Pink lip-gloss tubes.
+  - A round sticker label.
+  - Kiss marks in pink lipstick.
+- Use these as small cut-outs, never as a busy background.
+
+**Comic burst** (`comic-collage-pow`)
+- Halftone dots, a thick black outline, a yellow jagged starburst with red block letters, and speech bubbles with black borders and slightly wobbly lettering.
+- Used once at a time and quickly, e.g. on MIS-MATCH.
+
+**Soft pink panels** (`lilies`, `candles-blush-beauty`, `pink-beauty`)
+- **Light:** a soft natural window light, slightly hazy.
+- **Colour:** creamy whites with blush pink and warm candlelight.
+- **Feel:** a matte, powdery finish.
+- **Glow:** the candle glow on the active reel is warm and amber, not neon.
+
+**Serif affirmations** (`affirmation-confidence`, `affirmation-solo-dates`, `champagne-serif-affirmation`)
+- **Cards:** an elegant, slightly quirky display serif in black caps or title case on textured cream paper, with plenty of space around it.
+- **Over photos:** small cream serif in a stacked block, set over a dark, warm photo.
+
+**Dark mode mood** (`burgundy-luxury-collage`, `gossip-girl-limo`)
+- Deep wine and black, glossy like a car finish.
+- Thin gold rules and small gold serif text.
+- Night-city lights out of focus.
+- Champagne-glass highlights.
+- Warm, low lighting with rich shadows.
 
 ### Where this comes from (my two Pinterest boards)
 
@@ -89,7 +190,7 @@ Overview screenshots of both boards (the latest pins on each):
 - Cherry red, hot pink and black dominate.
 - Rap and R&B album-cover posters with heavy condensed type, grain and collage (Travis Scott, Playboi Carti, Metro Boomin, Don Toliver).
 - Vogue covers with red lips, red vinyl and records.
-- A pink-and-red neon "love sick" sign.
+- A neon "love sick" sign: a violet broken-heart outline with orange-red script, and pink tinsel below.
 - Script-type posters: "I'm literally just a girl", "Girls just wanna have fun", "Strawberry Daiquiri".
 - A red kiss-print pattern, red lipstick and handwritten notes, Blair Waldorf, and magazine cut-outs pinned to the wall.
 - Vinyl in three colours: cherry red, black with red, and pink with tiny hearts.
@@ -124,7 +225,7 @@ Overview screenshots of both boards (the latest pins on each):
 | `burgundy` | Dark mode background and deep panels, from the burgundy luxury collage | a deep wine red |
 | `gold` | Small luxe details in dark mode only: a thin rule, the record label, a masthead underline | a muted antique gold |
 | `newsprint` | Background of the newspaper cover style | a pale pink newsprint |
-| `match` / `mismatch` | Verdict neon. MATCH glows hot pink, MISMATCH flickers cherry red. Both come from the "love sick" neon sign. | from the palette above |
+| `neon-violet` / `neon-red` | Verdict neon, taken from the "love sick" sign. MATCH glows violet (the heart tube), MIS-MATCH flickers orange-red (the script tube). | sample both from the pin |
 
 Light and dark: light mode is blush and cherry (the pink pins). Dark mode is burgundy, ink and gold (the burgundy luxury collage and the black-and-red vinyl). Design the Closet screen in both. The rest of the screens can be light only for v1.
 
@@ -141,7 +242,7 @@ Use fonts from Google Fonts only (that's all the build can load).
 - Film grain across the background, like the album posters.
 - Clothes shown as **magazine cut-outs**, like the collage posters: a thin white edge and a soft shadow.
 - Desktop background: a cherry or ink wall with the kiss-print pattern and a few collage scraps (torn paper, tape). Draw these as original shapes. Don't use the actual posters or artist photos.
-- Neon glow in hot pink and cherry, taken from the "love sick" sign, on the verdict and the "Dress me" button.
+- Neon glow in the "love sick" sign's violet and orange-red on the verdict, and a softer version on the "Dress me" button.
 - The computer's bevelled buttons stay true to Cher's machine. They get press animations, but not a modern restyle.
 - Black-and-white photocopy grain on album-cover elements, like the tracklist posters.
 - Red tape strips holding cut-outs and cards in place, like the music-player collage.
@@ -230,9 +331,9 @@ Below the reels:
 ### 5.3 Wardrobe: everything I own
 - A grid of cut-out items with filter chips: Tops, Bottoms, Shoes, Accessories, plus colour.
 - Tap an item to open its detail card, styled as a "now playing" card like the song-card collages. The piece is the cover art, the name is the song title, and the category and vibe sit where the artist and album would. It also shows colour, pattern, a sticky-note for notes, and edit and delete.
-- Phone: 2 columns, each item with a small clip at the top.
+- Phone: 2 columns of Polaroid-style cards, each with a small black binder clip at the top.
 - iPad: 3 columns in portrait, 4 in landscape, with the clip detail.
-- Desktop: items hang on strings with clips, rows of them, like the clipped-photo wall on my board.
+- Desktop: items as Polaroids clipped to a white wire grid, with dried flowers tucked in and hanging below, exactly like the wire-grid pin on my board.
 
 ### 5.4 Add an item (most used after Closet; must be quick)
 1. Take a photo or pick one from the gallery.
@@ -255,7 +356,7 @@ Below the reels:
 - Tap a look to load it back into the Closet.
 
 ### 5.6 Empty and edge states
-- **Empty closet** (first run): an empty butterfly-shaped collage outline, like the butterfly photo wall on my board, inviting me to add my first piece.
+- **Empty closet** (first run): an empty dark butterfly-shaped corkboard, like the one on my board, inviting me to pin my first piece.
 - **A reel with one item:** arrows disabled.
 - **No accessories yet:** that reel shows a small "add one" script sticker instead of a blank.
 - **Upload or cut-out failed:** a plain message saying what went wrong and how to retry.
@@ -267,7 +368,7 @@ Below the reels:
 Pick a few strong moments rather than animating everything:
 - **Reel change:** a quick flip, like Cher scrolling through her clothes on the computer.
 - **Dress me:** a record spins while the reels shuffle (pink with hearts in light mode, black with red in dark mode), then the reels stop one after another, top to bottom.
-- **Verdict:** the neon sign flickers on. MATCH glows steady pink, MIS-MATCH buzzes, flickers red and glitches for a split second.
+- **Verdict:** the neon sign flickers on. MATCH glows steady violet, MIS-MATCH buzzes, flickers orange-red and glitches for a split second.
 - **Save look:** the outfit drops onto a magazine or album cover, held on with a strip of red tape, then moves to the Looks tab.
 - **Boot screen:** a pixel progress bar and the record spinning up.
 - Respect "reduce motion": swap these for simple fades.
