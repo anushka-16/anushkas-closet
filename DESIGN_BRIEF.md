@@ -16,9 +16,30 @@ A personal closet app inspired by Cher Horowitz's outfit computer in *Clueless* 
 
 ## 2. The look in one line
 
-**Cher's 90s outfit computer, redone in my bedroom-wall palette: cherry red, blush pink and black, with magazine-collage and poster energy.**
+**Cher's vintage outfit computer as the frame. Everything else comes from my two Pinterest boards, with cherry red as the lead colour.**
 
-Keep the computer: window frames, a title bar, chunky bevelled buttons, pixel type on the "screen". Everything around it should feel like 2026 and like me: cut-out stickers, Vogue-style type, album-poster collage, a little glow, playful motion.
+Two sources only:
+1. **Cher's computer (from the film):** the old computer window, title bar, chunky bevelled buttons, pixel type on the screen, flipping through clothes, and the match/mismatch verdict.
+2. **My boards:** the colours, fonts, textures, decorations, motion ideas and copy.
+
+**Rule for the designer:** don't add decorations, motifs or styles that come from neither source. Nothing from generic "Clueless merch" either: no yellow plaid, no 90s clip art. If an idea isn't in the table below, leave it out.
+
+### Board-to-design map
+
+| Pin on my board | Where it goes in the app |
+|---|---|
+| Cherry-red vinyl and record player | The "Dress me" loading moment: a spinning red record |
+| "love sick" neon sign in pink and red | The verdict: MATCH! and MISMATCH! light up as a neon sign that flickers on |
+| Vogue covers with red lips | Saved looks shown as magazine covers; the app name set as a masthead |
+| Album-cover posters (Travis Scott, Carti, Metro Boomin, Don Toliver): condensed type, grain, collage | Big headings, the poster type and the grain texture; saved looks can also be shown as album covers |
+| Album tracklists on those posters | Each saved look lists its pieces like a tracklist: "01 White baby tee, 02 Black mini…" |
+| Photos clipped on a string with flowers | The Wardrobe on desktop: items hang on a string with little clips |
+| Butterfly-shaped photo collage on a wall | The empty-closet screen: a butterfly outline waiting to be filled with your pieces |
+| Red kiss-print pattern | A background pattern behind the computer window and on the boot screen |
+| "I'm literally just a girl", "Girls just wanna have fun", "Strawberry Daiquiri" script posters | Small script stickers and the app's voice |
+| Evil-eye charm | A tiny charm on the "Save look" button |
+| Lilies, candles, pink beauty products (Vision Board) | The soft blush panels inside the computer screen; a candle glow on the active reel |
+| Serif affirmation cards: "Confidence", "Solo Dates" (Vision Board) | Titles for saved looks ("Solo date", "Monday office") in a clean serif |
 
 ### Where this comes from (my two Pinterest boards)
 
@@ -49,10 +70,9 @@ Keep the computer: window frames, a title bar, chunky bevelled buttons, pixel ty
 | `blush` | Soft panels, screen background, cards | #F7C9D4 |
 | `hot-pink` | Neon glow, highlights, active state | #FF4F9A |
 | `ink` | Text, outlines, desktop background | #151014 |
-| `paper` | Collage paper behind stickers | an off-white with slight pink |
+| `paper` | Collage paper behind cut-outs | an off-white with slight pink |
 | `chrome` | Retro window frame and bevels | a cool silver-grey |
-| `plaid` | **Small nod only**: Cher's yellow plaid as a pattern on one or two details, such as the title bar stripe or the loading screen | #F2C230 |
-| `match` / `mismatch` | Verdict states. Mismatch should be cherry, so match needs a colour that clearly reads as "yes" next to it. | designer's call |
+| `match` / `mismatch` | Verdict neon. MATCH glows hot pink, MISMATCH flickers cherry red. Both come from the "love sick" neon sign. | from the palette above |
 
 Light and dark: the phone layout can stay light (blush). The desktop layout can sit on an ink "bedroom wall" background with posters around the computer window. A dark mode is optional for v1.
 
@@ -66,11 +86,11 @@ Use fonts from Google Fonts only (that's all the build can load).
 
 ### Texture and modern elements
 
-- Light film grain across the background, like the album posters.
-- Clothes shown as **cut-out stickers**: a thin white outline plus a soft drop shadow, so they look peeled and stuck on.
-- Collage scraps behind the computer window on desktop: torn paper edges, tape, a kiss print, a red-lips cut-out, a tiny evil-eye charm. These are drawn shapes, not real copyrighted posters.
-- A soft hot-pink neon glow on the active reel and on the "Dress me" button.
-- Retro bevelled buttons, but with rounded corners and press animations so they feel modern.
+- Film grain across the background, like the album posters.
+- Clothes shown as **magazine cut-outs**, like the collage posters: a thin white edge and a soft shadow.
+- Desktop background: a cherry or ink wall with the kiss-print pattern and a few collage scraps (torn paper, tape). Draw these as original shapes. Don't use the actual posters or artist photos.
+- Neon glow in hot pink and cherry, taken from the "love sick" sign, on the verdict and the "Dress me" button.
+- The computer's bevelled buttons stay true to Cher's machine. They get press animations, but not a modern restyle.
 
 ---
 
@@ -86,7 +106,7 @@ Use fonts from Google Fonts only (that's all the build can load).
 ## 5. Screens
 
 ### 5.1 Boot screen (first open, about 1.5 seconds)
-- A short retro boot sequence: the app name in the display serif, a pixel progress bar, and a plaid stripe.
+- A short retro boot sequence on the kiss-print background: the app name as a Vogue-style masthead, a pixel progress bar, and a red record spinning up.
 - Skippable on tap. Shown in full once a day at most.
 
 ### 5.2 Closet: the main screen
@@ -107,15 +127,15 @@ Each reel:
 - A "skip" state (none), e.g. no accessory today.
 
 Below the reels:
-- **Dress me**: shuffles all unlocked reels like a slot machine and lands on a combination.
-- **Verdict banner**: flashes **MATCH!** or **MISMATCH!** in pixel or poster type after each change. Make it fun, like a stamp landing.
+- **Dress me**: a red record spins while all unlocked reels shuffle, then lands on a combination.
+- **Verdict**: **MATCH!** or **MISMATCH!** lights up as a neon sign after each change, like the "love sick" sign.
 - **Save look**: heart or camera button.
 
 **Phone layout (390px wide):**
 
 ```
 ┌──────────────────────────────┐
-│ ▣ MY_CLOSET.EXE        ─ □ × │  ← cherry title bar, plaid stripe
+│ ▣ MY_CLOSET.EXE        ─ □ × │  ← cherry title bar
 ├──────────────────────────────┤
 │  TOPS           ◀  03/14  ▶ 🔒│
 │        [ top cut-out ]       │
@@ -124,7 +144,7 @@ Below the reels:
 │  SHOES          ◀  02/06  ▶ 🔒│
 │       [ shoes ]   [ acc. ]   │  ← accessory sits beside shoes
 ├──────────────────────────────┤
-│      ★  M A T C H !  ★       │  ← verdict stamp
+│        M A T C H !           │  ← verdict as a neon sign
 │  [ ♥ SAVE ]   [ DRESS ME ✦ ] │
 ├──────────────────────────────┤
 │ Closet │ Wardrobe │ Looks │ + │  ← bottom tab bar
@@ -135,14 +155,15 @@ Below the reels:
 - Thumb-reachable: "Dress me" and the tab bar sit low.
 
 **Desktop layout (1440px):**
-- The computer window sits in the centre of an ink-coloured "bedroom wall" covered in collage scraps.
+- The computer window sits in the centre of a "bedroom wall" with the kiss-print pattern and a few collage scraps.
 - Inside the window: the outfit stack on the left (large), and a side panel on the right with the verdict, "Dress me", "Save", and a strip of thumbnails for the active reel so I can jump straight to an item.
 - Optional: a second small window showing today's saved looks.
 
 ### 5.3 Wardrobe: everything I own
 - A grid of cut-out items with filter chips: Tops, Bottoms, Shoes, Accessories, plus colour.
 - Tap an item to open its detail card: photo, name, category, colour, pattern, and a vibe tag (e.g. college, date night, work, party). Edit and delete live here.
-- Phone: 2 columns. Desktop: 5–6 columns.
+- Phone: 2 columns, each item with a small clip at the top.
+- Desktop: items hang on strings with clips, rows of them, like the clipped-photo wall on my board.
 
 ### 5.4 Add an item (most used after Closet; must be quick)
 1. Take a photo or pick one from the gallery.
@@ -156,14 +177,16 @@ Below the reels:
 - I'll be adding a lot at first, so design an "add another" loop after saving.
 
 ### 5.5 Saved looks (lookbook)
-- Each saved outfit appears as a mini magazine cover: the outfit stack in the middle, a date, and an optional title in the fashion serif ("Solo date", "Monday office").
+- Each saved outfit becomes a cover, and I pick the style when saving:
+  - **Magazine cover:** a Vogue-style masthead, the outfit in the middle, and a title in the affirmation-card serif ("Solo date", "Monday office").
+  - **Album cover:** condensed poster type with grain, and the pieces listed as a tracklist on the back.
 - Phone: a vertical feed or 2-column grid. Desktop: a wall of covers.
 - Tap a look to load it back into the Closet.
 
 ### 5.6 Empty and edge states
-- **Empty closet** (first run): a friendly screen inviting me to add my first piece, in the app's voice.
+- **Empty closet** (first run): an empty butterfly-shaped collage outline, like the butterfly photo wall on my board, inviting me to add my first piece.
 - **A reel with one item:** arrows disabled.
-- **No accessories yet:** that reel shows a small "add one" sticker instead of a blank.
+- **No accessories yet:** that reel shows a small "add one" script sticker instead of a blank.
 - **Upload or cut-out failed:** a plain message saying what went wrong and how to retry.
 
 ---
@@ -171,20 +194,21 @@ Below the reels:
 ## 6. Motion
 
 Pick a few strong moments rather than animating everything:
-- **Reel change:** a quick snap with a slight overshoot, like a physical carousel.
-- **Dress me:** a slot-machine spin with reels stopping one after another, top to bottom.
-- **Verdict:** a stamp-in with a small shake for MISMATCH and a sparkle burst for MATCH.
-- **Save look:** a camera-flash white-out, then the look flies to the Looks tab.
-- **Boot screen:** a pixel progress bar.
+- **Reel change:** a quick flip, like Cher scrolling through her clothes on the computer.
+- **Dress me:** a red record spins while the reels shuffle, then the reels stop one after another, top to bottom.
+- **Verdict:** the neon sign flickers on. MATCH glows steady pink, MISMATCH buzzes and flickers red.
+- **Save look:** the outfit drops onto a magazine or album cover, then moves to the Looks tab.
+- **Boot screen:** a pixel progress bar and the record spinning up.
 - Respect "reduce motion": swap these for simple fades.
 
 ---
 
 ## 7. Voice and copy
 
-Short, playful, a bit sassy. A light nod to the film without quoting whole lines. Examples to set the tone:
+Short, playful, a bit sassy, in the voice of the script posters on my board. Examples:
 
-- Verdict: "MATCH!" / "MISMATCH!" / "Ugh, as if." (for a clash)
+- Verdict: "MATCH!" / "MISMATCH!"
+- Script stickers: "literally just a girl", "girls just wanna have fun"
 - Empty closet: "Your closet is giving… nothing. Add your first piece."
 - Dress me button: "Dress me"
 - Save: "Saved to Looks"
@@ -196,7 +220,7 @@ Short, playful, a bit sassy. A light nod to the film without quoting whole lines
 
 1. **Phone frames (390 × 844)** for: Boot, Closet (default, spinning, MATCH, MISMATCH), Wardrobe, Item detail, Add item (each step), Saved looks, Empty closet.
 2. **Desktop frames (1440 × 900)** for: Closet, Wardrobe, Add item dialog, Saved looks.
-3. **A component sheet:** window chrome, title bar, bevelled buttons (default, pressed, disabled), reel with lock, verdict banner, filter chips, tab bar, sticker cut-out treatment, magazine-cover card.
+3. **A component sheet:** window chrome, title bar, bevelled buttons (default, pressed, disabled), reel with lock, neon verdict sign, filter chips, tab bar, magazine cut-out treatment, magazine cover and album cover cards, clip and string, spinning record.
 4. **Tokens:** final colours, type scale, spacing, radii, shadows and the grain or texture approach, so the build can match exactly.
 
 Use placeholder clothing cut-outs that look like real floor photos (a tee, jeans, a mini skirt, sneakers, heels, a shoulder bag, sunglasses).
