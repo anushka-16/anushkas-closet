@@ -27,6 +27,26 @@ Two sources only:
 
 **Rule for the designer:** don't add decorations, motifs or styles that come from neither source. Nothing from generic "Clueless merch" either: no yellow plaid, no 90s clip art. If an idea isn't in the pin references below, leave it out.
 
+### Cher's computer: the original
+
+<img src="references/cher-computer-closeup.jpg" width="480">
+<img src="references/cher-computer-mismatch.jpg" width="480">
+
+The first image is a close-up of the real screen from the film. The second shows the whole screen with the "MIS-MATCH!" banner; its greyscale and lime background were added by the magazine, so take colours from the first image only.
+
+What to keep from it:
+- **Layout:** a title strip at the top ("CHER'S WARDROBE", plus a field naming the collection, "FALL FASHIONS"). A centre column shows the **top above the bottom**. Patterned panels fill both sides, and a strip of category words runs along the bottom ("SHOES  JEWELRY  SCARVES  PANTYHOSE  UNDERWEAR  PANTS  SWEATERS  MORE").
+- **Controls:** rewind, play and fast-forward buttons between the top and the bottom. A **BROWSE** button bottom left and a **DRESS ME** button bottom right. Both are chunky, bevelled and periwinkle blue.
+- **Verdict:** a wide bevelled banner across the middle of the outfit, in pixel caps, reading **"MIS-MATCH!"**.
+- **Type:** blocky pixel caps everywhere.
+- **Touch:** she taps the screen with a finger, which suits a phone and an iPad perfectly.
+
+How ours changes it:
+- **Side panels:** the original has leopard print there. Ours uses the kiss-print pattern from my board. The structure stays the same.
+- **Colours:** periwinkle and beige become cherry, blush and ink from my palette. The bevels, the pixel caps and the banner shape stay exactly like the original.
+- **Category strip:** becomes TOPS · BOTTOMS · SHOES · ACCESSORIES, and jumps to that reel when tapped.
+- **Collection field:** shows the active vibe, e.g. "DATE NIGHT" or "COLLEGE", instead of "FALL FASHIONS".
+
 ### Pin references
 
 The actual pins are saved in the `moodboard/` folder next to this file. Look at every image before designing: match their colours, type and textures, not just the descriptions.
@@ -46,6 +66,11 @@ The actual pins are saved in the `moodboard/` folder next to this file. Look at 
 | <img src="moodboard/affirmation-confidence.jpg" width="140"> <img src="moodboard/affirmation-solo-dates.jpg" width="140"> | Affirmation cards | Titles for saved looks ("Solo date") |
 
 ### Where this comes from (my two Pinterest boards)
+
+Overview screenshots of both boards (the latest pins on each):
+
+<img src="moodboard/board-overview-room-decor.jpg" width="480">
+<img src="moodboard/board-overview-vision-board.jpg" width="480">
 
 **Room Decor board.** This is the colour and attitude source.
 - Cherry red, hot pink and black dominate.
@@ -117,7 +142,9 @@ Use fonts from Google Fonts only (that's all the build can load).
 
 **The heart of the app. Design this one first and in the most detail.**
 
-A computer window titled something like `MY_CLOSET.EXE` holds four stacked reels:
+Build this screen on the original's layout (see "Cher's computer: the original" above): a title strip, an outfit column in the centre, patterned side panels where the screen is wide enough, BROWSE and DRESS ME buttons, and the category strip at the bottom. On the phone the side panels shrink to thin borders.
+
+The window holds four stacked reels:
 
 1. **Tops**
 2. **Bottoms**
@@ -132,7 +159,7 @@ Each reel:
 
 Below the reels:
 - **Dress me**: a red record spins while all unlocked reels shuffle, then lands on a combination.
-- **Verdict**: **MATCH!** or **MISMATCH!** lights up as a neon sign after each change, like the "love sick" sign.
+- **Verdict**: **MATCH!** or **MIS-MATCH!** appears in the film's banner shape, lit like the "love sick" neon sign, after each change, like the "love sick" sign.
 - **Save look**: heart or camera button.
 
 **Phone layout (iPhone 17, 402pt wide):**
@@ -218,7 +245,7 @@ Pick a few strong moments rather than animating everything:
 
 Short, playful, a bit sassy, in the voice of the script posters on my board. Examples:
 
-- Verdict: "MATCH!" / "MISMATCH!"
+- Verdict: "MATCH!" / "MIS-MATCH!" (hyphenated, like the film)
 - Script stickers: "literally just a girl", "girls just wanna have fun"
 - Empty closet: "Your closet is giving… nothing. Add your first piece."
 - Dress me button: "Dress me"
