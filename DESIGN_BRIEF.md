@@ -296,6 +296,7 @@ Below the reels:
 - **Dress me**: a red record spins while all unlocked reels shuffle, then lands on a combination.
 - **Verdict**: **MATCH!** or **MIS-MATCH!** appears after each change in the film's banner shape, lit like the "love sick" neon sign. MIS-MATCH! also gets a quick glitch, like the neon spider logo, and can pop with a small comic "POW" burst.
 - **Save look**: a heart button with a cherry charm.
+- **AUTO DRESS**: a bevelled button, as on Cher's screen, that shows the current outfit on a full-length photo of me (see 5.7).
 
 **Phone layout (iPhone 17, 402pt wide):**
 
@@ -312,7 +313,8 @@ Below the reels:
 │       [ shoes ]  [ jewellery ]│
 ├──────────────────────────────┤
 │        M A T C H !           │  ← verdict as a neon sign
-│ [BROWSE]  [♥ SAVE]  [DRESS ME] │  ← bevelled, like the film
+│ [BROWSE] [AUTO DRESS] [DRESS ME]│  ← bevelled, like the film
+│            [♥ SAVE]            │
 ├──────────────────────────────┤
 │ TOPS·BOTTOMS·SHOES·ACC  │ MORE │  ← category strip
 ├──────────────────────────────┤
@@ -390,7 +392,36 @@ Each page has:
 - Phone: a vertical feed or 2-column grid. iPad: 3–4 covers per row. MacBook Air: a wall of covers.
 - Tap a look to load it back into the Closet.
 
-### 5.7 Empty and edge states
+### 5.7 AUTO DRESS: the outfit on me
+
+**This is the last frame of my Cher stills** (`references/my-cher-stills/plaid-set-browse-and-dressed.jpg`, bottom half). The outfit appears on a full-length photo of her, in the centre column between the patterned side panels, with **AUTO DRESS** bottom left and **DRESS ME** bottom right. Copy that frame's layout exactly, with my photo and my palette.
+
+What the page shows:
+- My full-length photo standing in the centre column, wearing the current outfit: top, bottoms, shoes and any accessories worn.
+- The kiss-print side panels, the title strip with the vibe field, and the category strip, the same as the Closet.
+- The verdict (MATCH! / MIS-MATCH!) over the photo, as on the Closet.
+- Buttons: **BACK TO CLOSET**, **DRESS ME** (shuffle again, seen on me), and **SAVE LOOK**.
+- Flipping still works here: swipe on the top half of my body to change the top and the lower half to change the bottoms, or use the reel controls tucked under the photo.
+
+How the outfit gets onto my photo is a **build decision for later**. Design it so the clothes look like they're on me, either as clean cut-outs placed on my body like Cher's screen or as a realistic picture. Show a loading state too ("Getting you dressed…" with the record spinning) in case it takes a few seconds.
+
+**No photo yet:** if I haven't uploaded my photo, AUTO DRESS opens the photo setup (5.8) instead.
+
+### 5.8 My photo (setup, from Settings)
+
+A short guided screen for uploading or replacing the photo AUTO DRESS uses.
+
+- **A how-to card** with a simple outline figure showing the pose:
+  - Full length, head to feet, facing the camera, standing straight.
+  - A plain wall and good, even light.
+  - Fitted, plain clothes (e.g. a tank top and leggings).
+  - Arms slightly away from the body.
+  - The phone at waist height, using a timer or a friend.
+- **Take a photo or choose one**, then a preview of me cut out from the background, with "Use this photo" and "Try again".
+- **A note that the photo stays private**, behind the unlock screen like the rest of my closet.
+- **Replace or remove** the photo at any time.
+
+### 5.9 Empty and edge states
 - **Empty closet** (first run): an empty dark butterfly-shaped corkboard, like the one on my board, inviting me to pin my first piece.
 - **A reel with one item:** arrows disabled.
 - **No accessories yet:** that reel shows a small "add one" script sticker instead of a blank.
@@ -426,7 +457,7 @@ Short, playful, a bit sassy, in the voice of the script posters on my board. Exa
 
 ## 8. Every page and every size
 
-This is the full list of pages the app needs. Design each one at every size marked ●. A ○ means that page, or that state, only needs one example frame there; the build will follow the same pattern.
+This is the full list of pages the app needs (25 in total). Design each one at every size marked ●. A ○ means that page, or that state, only needs one example frame there; the build will follow the same pattern.
 
 **Frame sizes**
 
@@ -462,8 +493,10 @@ This is the full list of pages the app needs. Design each one at every size mark
 | 19 | **Empty closet** (first run) | Bare butterfly corkboard | ● | ○ | ○ | ● |
 | 20 | **Empty category page** | E.g. no hair clips yet | ● | ○ | ○ | ○ |
 | 21 | **No saved looks yet** | Empty lookbook | ● | ○ | ○ | ○ |
-| 22 | **Settings** (small) | Light/dark mode, my vibe tags (add, rename, remove), sign out | ● | ○ | ○ | ● |
+| 22 | **Settings** (small) | Light/dark mode, my vibe tags (add, rename, remove), my photo, sign out | ● | ○ | ○ | ● |
 | 23 | **Errors** | Couldn't save (offline) · couldn't sync · photo too large | ● | ○ | ○ | ○ |
+| 24 | **AUTO DRESS** (outfit on me) | Dressed in the current outfit · MATCH! · MIS-MATCH! · getting dressed (loading) · accessories worn | ● | ● | ● | ● |
+| 25 | **My photo setup** | How-to card · preview with "Use this photo" / "Try again" · photo saved | ● | ○ | ○ | ● |
 
 **Navigation (show how it works on each device)**
 - **iPhone:** a bottom tab bar: Closet · Wardrobe · Looks · + (add). Category pages open from the Closet's category strip or the Wardrobe chips. Settings sits behind a small icon in the title strip.
@@ -472,9 +505,9 @@ This is the full list of pages the app needs. Design each one at every size mark
 
 **Also hand back**
 
-1. **A component sheet:** window chrome, title bar, bevelled buttons (default, pressed, disabled), reel with lock, neon verdict sign, filter chips, subcategory tabs, tab bar and side rail, magazine cut-out treatment, magazine, album and newspaper cover cards, "now playing" item card, music-player reel controls, Polaroid and binder clip, wire grid, spinning records (pink and black), cherry icons, red tape, sticky note, comic burst.
+1. **A component sheet:** window chrome, title bar, bevelled buttons (default, pressed, disabled), reel with lock, neon verdict sign, AUTO DRESS button and the dressed-on-me frame, pose guide figure, filter chips, subcategory tabs, tab bar and side rail, magazine cut-out treatment, magazine, album and newspaper cover cards, "now playing" item card, music-player reel controls, Polaroid and binder clip, wire grid, spinning records (pink and black), cherry icons, red tape, sticky note, comic burst.
 2. **Tokens:** final colours (light and dark), type scale for each device, spacing, radii, shadows and the grain or texture approach, so the build can match exactly.
-3. **A short prototype** linking the main flow: boot → Closet → Dress me → MATCH → Save look → Looks.
+3. **A short prototype** linking the main flow: boot → Closet → Dress me → MATCH → AUTO DRESS → Save look → Looks.
 
 Use placeholder cut-outs that look like real floor photos: a tee, a top, jeans, a mini skirt, sneakers, heels, a pair of earrings, a necklace, a stack of bangles and a hair clip.
 
