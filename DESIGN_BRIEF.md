@@ -277,9 +277,13 @@ Build this screen on the original's layout (see "Cher's computer: the original" 
 The window holds four stacked reels:
 
 1. **Tops**
-2. **Bottoms**
+2. **Bottoms** (skirts and jeans)
 3. **Shoes**
-4. **Accessories** (bag, jewellery, sunglasses; shown smaller, beside or over the outfit)
+4. **Accessories** (bangles, earrings, necklaces and hair clips)
+
+**How accessories work in an outfit:** an outfit can wear one of each accessory type at once, e.g. earrings + a necklace + bangles + a hair clip. The accessories reel has four small tabs (BANGLES · EARRINGS · NECKLACE · HAIR CLIP). Each tab flips through its own items and can be set to "none". The chosen ones sit in their natural places around the outfit: the hair clip near the top, earrings and necklace by the neckline, bangles by the wrist. They're shown smaller than the clothes.
+
+**Bottoms:** one reel holds both skirts and jeans. A small toggle (ALL · SKIRTS · JEANS) narrows what it flips through.
 
 Each reel:
 - Swipe left or right on phone and iPad; arrow buttons and keyboard arrows on desktop.
@@ -304,7 +308,8 @@ Below the reels:
 │  BOTTOMS     ◀◀  ▶  ▶▶ 05/09 🍒│
 │       [ bottom cut-out ]     │
 │  SHOES       ◀◀  ▶  ▶▶ 02/06 🍒│
-│       [ shoes ]   [ acc. ]   │  ← accessory sits beside shoes
+│  ACC [BNGL·EAR·NECK·CLIP]  ◀◀▶▶│  ← accessory tabs
+│       [ shoes ]  [ jewellery ]│
 ├──────────────────────────────┤
 │        M A T C H !           │  ← verdict as a neon sign
 │ [BROWSE]  [♥ SAVE]  [DRESS ME] │  ← bevelled, like the film
@@ -328,17 +333,47 @@ Below the reels:
 - **Landscape (1080 × 810):** close to the desktop layout. The outfit on the left, the verdict, "Dress me" and thumbnails on the right, and a little kiss-print wall showing around the window.
 - Touch targets stay finger-sized (no hover-only controls), since it's a touchscreen like the phone.
 
-### 5.3 Wardrobe: everything I own
-- A grid of cut-out items with filter chips: Tops, Bottoms, Shoes, Accessories, plus colour.
+### 5.3 Category pages
+
+Each category and subcategory gets its own page, so I can see everything of one kind at once:
+
+| Category | Subcategories (each has its own page) |
+|---|---|
+| Tops | (none for now) |
+| Bottoms | Skirts · Jeans |
+| Shoes | (none for now) |
+| Accessories | Bangles · Earrings · Necklaces · Hair clips |
+
+Each page has:
+- **A header in the poster style**, with the category name in huge serif type over a collage strip and a count, e.g. "EARRINGS · 12 pieces".
+- **The items** in the same Polaroid / wire-grid style as the Wardrobe.
+- **Subcategory tabs**, where a category has them (e.g. on Accessories: ALL · BANGLES · EARRINGS · NECKLACES · HAIR CLIPS).
+- **An "add to this category" button**, which opens Add item with the category already picked.
+- **"Dress me with this":** tap any item to send it to the Closet, locked into its reel.
+
+**Getting there:**
+- Tap a word on the category strip at the bottom of the Closet (TOPS · BOTTOMS · SHOES · ACCESSORIES, as on Cher's screen).
+- Or use the Wardrobe filter chips.
+
+**Accessories need their own look:**
+- Jewellery is small, so the cards are smaller.
+- Earrings show as a pair.
+- Bangles can be shown as a stack.
+- Accessories get a tighter grid than clothes, e.g. 3 columns on the phone instead of 2.
+
+**Adding categories later:** design the category and subcategory pages so new subcategories (e.g. shorts or dresses later) fit as more tabs, with no redesign.
+
+### 5.4 Wardrobe: everything I own
+- A grid of cut-out items with filter chips: Tops, Skirts, Jeans, Shoes, Bangles, Earrings, Necklaces, Hair clips, plus colour.
 - Tap an item to open its detail card, styled as a "now playing" card like the song-card collages. The piece is the cover art, the name is the song title, and the category and vibe sit where the artist and album would. It also shows colour, pattern, a sticky-note for notes, and edit and delete.
 - Phone: 2 columns of Polaroid-style cards, each with a small black binder clip at the top.
 - iPad: 3 columns in portrait, 4 in landscape, with the clip detail.
 - Desktop: items as Polaroids clipped to a white wire grid, with dried flowers tucked in and hanging below, exactly like the wire-grid pin on my board.
 
-### 5.4 Add an item (most used after Closet; must be quick)
+### 5.5 Add an item (most used after Closet; must be quick)
 1. Take a photo or pick one from the gallery.
 2. Preview of the cut-out with the background removed, with retry if it went wrong.
-3. Choose a category: four big buttons.
+3. Choose a category with four big buttons, then a subcategory where there is one: Bottoms → Skirts or Jeans; Accessories → Bangles, Earrings, Necklaces or Hair clips. Jewellery photos are small, so let me crop in close before the cut-out.
 4. Colour: auto-suggested from the photo, with tap to change. Pattern: solid, stripes, plaid, print, denim.
 5. Optional name and vibe tag, then Save.
 
@@ -347,7 +382,7 @@ Below the reels:
 - Desktop: one dialog window with drag-and-drop for several photos at once.
 - I'll be adding a lot at first, so design an "add another" loop after saving.
 
-### 5.5 Saved looks (lookbook)
+### 5.6 Saved looks (lookbook)
 - Each saved outfit becomes a cover, and I pick the style when saving:
   - **Magazine cover:** a Vogue-style masthead, the outfit in the middle, and a title in the affirmation-card serif ("Solo date", "Monday office").
   - **Album cover:** condensed poster type with photocopy grain, and the pieces listed as a tracklist, like the Hardstone and black-and-white tracklist posters.
@@ -355,10 +390,11 @@ Below the reels:
 - Phone: a vertical feed or 2-column grid. iPad: 3–4 covers per row. Desktop: a wall of covers.
 - Tap a look to load it back into the Closet.
 
-### 5.6 Empty and edge states
+### 5.7 Empty and edge states
 - **Empty closet** (first run): an empty dark butterfly-shaped corkboard, like the one on my board, inviting me to pin my first piece.
 - **A reel with one item:** arrows disabled.
 - **No accessories yet:** that reel shows a small "add one" script sticker instead of a blank.
+- **An empty category page** (e.g. no hair clips yet): the poster header stays, with a script sticker inviting me to add the first one.
 - **Upload or cut-out failed:** a plain message saying what went wrong and how to retry.
 
 ---
@@ -390,13 +426,13 @@ Short, playful, a bit sassy, in the voice of the script posters on my board. Exa
 
 ## 8. What I need back from Claude Design
 
-1. **iPhone 17 frames (402 × 874)** for: Boot, Closet (default, spinning, MATCH, MIS-MATCH, and the same four in dark mode), Wardrobe, Item detail, Add item (each step), Saved looks, Empty closet.
-2. **iPad 10.2" frames**: portrait (810 × 1080) and landscape (1080 × 810) for Closet, Wardrobe, Add item and Saved looks.
-3. **Desktop frames (1440 × 900)** for: Closet, Wardrobe, Add item dialog, Saved looks.
+1. **iPhone 17 frames (402 × 874)** for: Boot, Closet (default, spinning, MATCH, MIS-MATCH, and the same four in dark mode), Wardrobe, Item detail, Add item (each step), Saved looks, Empty closet, a category page (Accessories with its tabs, and Bottoms with Skirts and Jeans), an empty category page, and the Closet with accessories on (earrings, necklace, bangles and hair clip all worn).
+2. **iPad 10.2" frames**: portrait (810 × 1080) and landscape (1080 × 810) for Closet, Wardrobe, a category page, Add item and Saved looks.
+3. **Desktop frames (1440 × 900)** for: Closet, Wardrobe, a category page, Add item dialog, Saved looks.
 4. **A component sheet:** window chrome, title bar, bevelled buttons (default, pressed, disabled), reel with lock, neon verdict sign, filter chips, tab bar, magazine cut-out treatment, magazine, album and newspaper cover cards, "now playing" item card, music-player reel controls, clip and string, spinning records (pink and black), cherry icons, red tape, sticky note, comic burst.
 5. **Tokens:** final colours, type scale, spacing, radii, shadows and the grain or texture approach, so the build can match exactly.
 
-Use placeholder clothing cut-outs that look like real floor photos (a tee, jeans, a mini skirt, sneakers, heels, a shoulder bag, sunglasses).
+Use placeholder cut-outs that look like real floor photos: a tee, a top, jeans, a mini skirt, sneakers, heels, a pair of earrings, a necklace, a stack of bangles and a hair clip.
 
 ---
 
