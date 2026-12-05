@@ -9,7 +9,10 @@ A brief for Claude Design. It covers the frontend look and screens only. The bui
 A personal closet app inspired by Cher Horowitz's outfit computer in *Clueless* (1995). I photograph my own clothes, the app keeps them as cut-out pieces, and I flip through them to put outfits together. It tells me whether a look works and lets me save the good ones.
 
 - **Who uses it:** just me, getting dressed in the morning.
-- **Devices:** mainly my phone (iPhone width, about 390px). It needs a proper desktop version too (1440px), designed as its own layout, not a stretched phone screen.
+- **Devices:** three layouts, each designed for its screen, not stretched from another.
+  - **Phone (main): iPhone 17**, about 402 × 874 points. Portrait only. Respect the Dynamic Island at the top and the home indicator at the bottom.
+  - **Tablet: iPad 9th generation (10.2")**, 810 × 1080 points portrait and 1080 × 810 landscape. It has a home button, so no notch or home-indicator area. Design both orientations.
+  - **Desktop: laptop browser**, 1440 × 900.
 - **What the main screen does:** show one outfit at a time, made of a top, a bottom, shoes and one accessory, that I can change piece by piece in a second or two.
 
 ---
@@ -122,7 +125,7 @@ A computer window titled something like `MY_CLOSET.EXE` holds four stacked reels
 4. **Accessories** (bag, jewellery, sunglasses; shown smaller, beside or over the outfit)
 
 Each reel:
-- Swipe left or right on the phone; arrow buttons and keyboard arrows on desktop.
+- Swipe left or right on phone and iPad; arrow buttons and keyboard arrows on desktop.
 - A small pixel counter such as `03 / 14`.
 - A lock toggle. A locked piece stays put when I hit "Dress me".
 - A "skip" state (none), e.g. no accessory today.
@@ -132,7 +135,7 @@ Below the reels:
 - **Verdict**: **MATCH!** or **MISMATCH!** lights up as a neon sign after each change, like the "love sick" sign.
 - **Save look**: heart or camera button.
 
-**Phone layout (390px wide):**
+**Phone layout (iPhone 17, 402pt wide):**
 
 ```
 ┌──────────────────────────────┐
@@ -160,10 +163,16 @@ Below the reels:
 - Inside the window: the outfit stack on the left (large), and a side panel on the right with the verdict, "Dress me", "Save", and a strip of thumbnails for the active reel so I can jump straight to an item.
 - Optional: a second small window showing today's saved looks.
 
+**iPad layout (10.2"):**
+- **Portrait (810 × 1080):** the phone stack, larger, with room for the outfit to be shown big. The thumbnail strip for the active reel sits under the outfit, and the tab bar stays at the bottom.
+- **Landscape (1080 × 810):** close to the desktop layout. The outfit on the left, the verdict, "Dress me" and thumbnails on the right, and a little kiss-print wall showing around the window.
+- Touch targets stay finger-sized (no hover-only controls), since it's a touchscreen like the phone.
+
 ### 5.3 Wardrobe: everything I own
 - A grid of cut-out items with filter chips: Tops, Bottoms, Shoes, Accessories, plus colour.
 - Tap an item to open its detail card: photo, name, category, colour, pattern, and a vibe tag (e.g. college, date night, work, party). Edit and delete live here.
 - Phone: 2 columns, each item with a small clip at the top.
+- iPad: 3 columns in portrait, 4 in landscape, with the clip detail.
 - Desktop: items hang on strings with clips, rows of them, like the clipped-photo wall on my board.
 
 ### 5.4 Add an item (most used after Closet; must be quick)
@@ -174,6 +183,7 @@ Below the reels:
 5. Optional name and vibe tag, then Save.
 
 - Phone: full-screen steps with a progress bar styled as a pixel loading bar.
+- iPad: the phone steps inside a centred dialog window, and picking several photos from the gallery at once.
 - Desktop: one dialog window with drag-and-drop for several photos at once.
 - I'll be adding a lot at first, so design an "add another" loop after saving.
 
@@ -181,7 +191,7 @@ Below the reels:
 - Each saved outfit becomes a cover, and I pick the style when saving:
   - **Magazine cover:** a Vogue-style masthead, the outfit in the middle, and a title in the affirmation-card serif ("Solo date", "Monday office").
   - **Album cover:** condensed poster type with grain, and the pieces listed as a tracklist on the back.
-- Phone: a vertical feed or 2-column grid. Desktop: a wall of covers.
+- Phone: a vertical feed or 2-column grid. iPad: 3–4 covers per row. Desktop: a wall of covers.
 - Tap a look to load it back into the Closet.
 
 ### 5.6 Empty and edge states
@@ -219,10 +229,11 @@ Short, playful, a bit sassy, in the voice of the script posters on my board. Exa
 
 ## 8. What I need back from Claude Design
 
-1. **Phone frames (390 × 844)** for: Boot, Closet (default, spinning, MATCH, MISMATCH), Wardrobe, Item detail, Add item (each step), Saved looks, Empty closet.
-2. **Desktop frames (1440 × 900)** for: Closet, Wardrobe, Add item dialog, Saved looks.
-3. **A component sheet:** window chrome, title bar, bevelled buttons (default, pressed, disabled), reel with lock, neon verdict sign, filter chips, tab bar, magazine cut-out treatment, magazine cover and album cover cards, clip and string, spinning record.
-4. **Tokens:** final colours, type scale, spacing, radii, shadows and the grain or texture approach, so the build can match exactly.
+1. **iPhone 17 frames (402 × 874)** for: Boot, Closet (default, spinning, MATCH, MISMATCH), Wardrobe, Item detail, Add item (each step), Saved looks, Empty closet.
+2. **iPad 10.2" frames**: portrait (810 × 1080) and landscape (1080 × 810) for Closet, Wardrobe, Add item and Saved looks.
+3. **Desktop frames (1440 × 900)** for: Closet, Wardrobe, Add item dialog, Saved looks.
+4. **A component sheet:** window chrome, title bar, bevelled buttons (default, pressed, disabled), reel with lock, neon verdict sign, filter chips, tab bar, magazine cut-out treatment, magazine cover and album cover cards, clip and string, spinning record.
+5. **Tokens:** final colours, type scale, spacing, radii, shadows and the grain or texture approach, so the build can match exactly.
 
 Use placeholder clothing cut-outs that look like real floor photos (a tee, jeans, a mini skirt, sneakers, heels, a shoulder bag, sunglasses).
 
@@ -238,6 +249,6 @@ Use placeholder clothing cut-outs that look like real floor photos (a tee, jeans
 ## 10. Build notes (for after design, not for Claude Design)
 
 - Deploy on Netlify, like my other projects.
-- Items I add on my phone must also show on desktop. That means the build needs online storage for photos and items, not just the browser's memory. We'll pick the storage at build time.
+- Items I add on my phone must also show on the iPad and desktop. That means the build needs online storage for photos and items, not just the browser's memory. We'll pick the storage at build time.
 - Background removal runs when I upload a photo.
 - MATCH and MISMATCH rules will be my own, decided at build time (e.g. neutrals go with anything, two loud prints clash).
