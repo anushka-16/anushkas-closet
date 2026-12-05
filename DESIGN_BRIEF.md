@@ -12,7 +12,7 @@ A personal closet app inspired by Cher Horowitz's outfit computer in *Clueless* 
 - **Devices:** three layouts, each designed for its screen, not stretched from another.
   - **Phone (main): iPhone 17**, about 402 × 874 points. Portrait only. Respect the Dynamic Island at the top and the home indicator at the bottom.
   - **Tablet: iPad 9th generation (10.2")**, 810 × 1080 points portrait and 1080 × 810 landscape. It has a home button, so no notch or home-indicator area. Design both orientations.
-  - **Laptop: MacBook Air**, in Safari or Chrome. Design at **1470 × 956**, the 13.6" MacBook Air's default screen size; check the exact model. The browser's own bars take roughly the top 80–100 points, so keep the key content (the outfit, the verdict, Dress me) inside the visible page area of about 1470 × 860. Any wider screen just adds more kiss-print wall around the computer window.
+  - **Laptop: MacBook Air**, in Safari or Chrome. Design at **1470 × 956**, the 13.6" MacBook Air's default screen size. The browser's own bars take roughly the top 80–100 points, so keep the key content (the outfit, the verdict, Dress me) inside the visible page area of about 1470 × 860. Any wider screen just adds more kiss-print wall around the computer window.
 - **What the main screen does:** show one outfit at a time, made of a top, a bottom, shoes and one accessory, that I can change piece by piece in a second or two.
 
 ---
