@@ -3,37 +3,59 @@
   border-radius: 6px;
   position: relative;
   overflow: hidden;
-  padding: 12px;
+  padding: 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  gap: 6px;
   text-align: center;
   box-shadow: var(--shadow-card);
+  width: 100%;
 }
+.cover .masthead { flex: none; }
+.cover .cover-title { flex: none; }
 .cover-mag { background: #1B1116; color: #FBF3EC; }
-.cover-mag .masthead { font-size: 30px; font-weight: 700; letter-spacing: 3px; }
-.cover-mag .cover-title { font-style: italic; font-size: 16px; }
-.cover-album { background: linear-gradient(160deg, #8C1D2B, #2A0C10); color: #F3D9A4; }
-.cover-album .masthead { font-size: 24px; letter-spacing: 3px; }
-.cover-album .cover-title { font-size: 12px; color: #D9A6A0; }
-.cover-news { background: var(--newsprint); color: #1B1116; border: 2px solid #1B1116; justify-content: flex-start; gap: 6px; }
-.cover-news .masthead { font-size: 20px; }
+.cover-mag .masthead { font-size: 30px; font-weight: 700; letter-spacing: 4px; line-height: 1; }
+.cover-mag .cover-title { font-style: italic; font-size: 15px; }
+.cover-album { background: linear-gradient(160deg, #8C1D2B, #2A0C10); color: #F3E6D8; }
+.cover-album .masthead { font-size: 22px; letter-spacing: 3px; line-height: 1; }
+.cover-album .cover-title { font-size: 11px; color: #D9A6A0; }
+.cover-news { background: var(--newsprint); color: #1B1116; border: 2px solid #1B1116; }
+.cover-news .masthead { font-size: 19px; }
 .cover-news .edition { font-size: 10px; border-top: 1px solid #1B1116; border-bottom: 1px solid #1B1116; width: 100%; padding: 2px 0; }
-.cover-news .cover-title { font-size: 20px; font-weight: 700; line-height: 1.1; margin-top: 10px; }
+.cover-news .cover-title { font-size: 17px; font-weight: 700; line-height: 1.1; }
+
+/* Outfit collage inside a cover */
+.collage { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; gap: 4px; }
+.collage-main { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; }
+.collage-main img { min-height: 0; max-width: 100%; object-fit: contain; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 3px 5px rgba(0,0,0,.3)); }
+.collage-main .c-tops { flex: 4; }
+.collage-main .c-bottoms { flex: 4; margin-top: -6%; }
+.collage-main .c-shoes { flex: 2; margin-top: -2%; }
+.collage-acc { display: flex; flex-direction: column; gap: 4px; width: 22%; }
+.collage-acc img { width: 100%; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); }
 
 .cover-wall {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  opacity: .55;
+  gap: 18px;
+  padding: 6px;
 }
 [data-device='tablet-portrait'] .cover-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 [data-device='tablet-landscape'] .cover-wall,
-[data-device='desktop'] .cover-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+[data-device='desktop'] .cover-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; }
+.cover-link { text-decoration: none; display: block; transition: transform .15s; }
+.cover-link:hover { transform: rotate(0) scale(1.03) !important; }
 
-.cover-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cover-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .cover-opt { padding: 0; border: 3px solid transparent; border-radius: 9px; background: none; cursor: pointer; }
 .cover-opt.on { border-color: var(--cherry); }
-.cover-opt .cover .masthead { font-size: 14px; }
-.cover-opt .cover .cover-title { font-size: 10px; }
+.cover-opt .cover { padding: 6px; }
+.cover-opt .cover .masthead { font-size: 13px; letter-spacing: 1px; }
+.cover-opt .cover .cover-title, .cover-opt .cover .edition { font-size: 9px; }
+.opt-name { font-size: 12px; color: var(--ink); margin: 4px 0 2px; }
+
+.detail-cover { width: min(320px, 100%); align-self: center; display: flex; flex-direction: column; gap: 8px; }
+.cover-btn { display: block; width: 100%; cursor: pointer; }
+.cover-back { border: none; cursor: pointer; justify-content: flex-start; }
+.tracklist { text-align: left; font-size: 16px; line-height: 2; width: 100%; padding-left: 24px; margin: 8px 0; flex: 1; }

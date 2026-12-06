@@ -1,16 +1,40 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { PageHeader, Soon, Window } from '../ui/bits'
+import { useEffect, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { api, errorText } from '../api'
+import { useItems } from '../data'
+import { outfitIds, setOutfit, useOutfit, wear } from '../outfit'
+import type { CoverStyle, Item, Look } from '../types'
+import { PageHeader, Toast, Window } from '../ui/bits'
 import './looks.css'
 
-type Cover = 'mag' | 'album' | 'news'
+const STYLE_NAMES: Record<CoverStyle, string> = { mag: 'MAGAZINE', album: 'ALBUM', news: 'NEWSPAPER' }
 
-/* The three cover styles a saved look can wear. */
-export function CoverCard({ style, title }: { style: Cover; title: string }) {
+/* The outfit as a little collage: top over bottom, shoes underneath, accessories floating beside. */
+function Collage({ pieces }: { pieces: Item[] }) {
+  const main = ['tops', 'bottoms', 'shoes'].map((c) => pieces.find((p) => p.category === c)).filter((x): x is Item => !!x)
+  const acc = pieces.filter((p) => p.category === 'accessories')
+  return (
+    <div className="collage">
+      <div className="collage-main">
+        {main.map((p) => <img key={p.id} src={api.imageUrl(p.image)} alt="" className={`c-${p.category}`} />)}
+      </div>
+      {acc.length > 0 && (
+        <div className="collage-acc">
+          {acc.map((p) => <img key={p.id} src={api.imageUrl(p.image)} alt="" />)}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/* A saved look wears one of three covers. */
+export function CoverCard({ style, title, pieces, date }: { style: CoverStyle; title: string; pieces: Item[]; date?: string }) {
+  const when = date ? new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase() : ''
   if (style === 'mag')
     return (
       <div className="cover cover-mag">
-        <div className="disp masthead">VOGUE</div>
+        <div className="disp masthead">CLOSET</div>
+        <Collage pieces={pieces} />
         <div className="disp cover-title">“{title}”</div>
       </div>
     )
@@ -18,79 +42,207 @@ export function CoverCard({ style, title }: { style: Cover; title: string }) {
     return (
       <div className="cover cover-album grain">
         <div className="poster masthead">{title.toUpperCase()}</div>
-        <div className="px cover-title">TRACKLIST ON BACK</div>
+        <Collage pieces={pieces} />
+        <div className="px cover-title">{pieces.length} TRACKS</div>
       </div>
     )
   return (
     <div className="cover cover-news">
       <div className="black masthead">The Anushka Press</div>
-      <div className="px edition">CLOSET EDITION</div>
+      <div className="px edition">{when || 'CLOSET EDITION'}</div>
       <div className="disp cover-title"><em>{title}</em></div>
+      <Collage pieces={pieces} />
     </div>
   )
 }
 
+function piecesOf(ids: string[], items: Item[]) {
+  return ids.map((id) => items.find((it) => it.id === id)).filter((x): x is Item => !!x)
+}
+
 export function Looks() {
+  const { items } = useItems()
+  const [looks, setLooks] = useState<Look[] | null>(null)
+  const [error, setError] = useState('')
+  useEffect(() => { api.looks().then(setLooks).catch((e) => { setLooks([]); setError(errorText(e)) }) }, [])
+
   return (
     <>
-      <PageHeader title="Looks" right="0 SAVED" />
+      <PageHeader title="Looks" right={looks ? `${looks.length} SAVED` : ''} />
       <div className="page">
-        <div className="empty">
-          <div className="disp">No looks saved yet.</div>
-          <div className="script" style={{ fontSize: 22, color: 'var(--ink-dim)' }}>dress up, then hit ♥ save look</div>
-          <Link to="/" className="bevel cherry px" style={{ padding: '12px 22px', fontSize: 16 }}>GO TO CLOSET</Link>
-        </div>
-        <div className="cover-wall">
-          <CoverCard style="mag" title="Solo date" />
-          <CoverCard style="album" title="Sunday brunch" />
-          <CoverCard style="news" title="Life is better in red" />
-        </div>
-        <Soon phase={5}>your saved looks as a wall of magazine, album and newspaper covers.</Soon>
+        {looks === null || items === null ? (
+          <div className="px label">LOADING…</div>
+        ) : looks.length === 0 ? (
+          <div className="empty">
+            <div className="disp">No looks saved yet.</div>
+            <div className="script" style={{ fontSize: 22, color: 'var(--ink-dim)' }}>dress up, then hit ♥ save look</div>
+            <Link to="/" className="bevel cherry px" style={{ padding: '12px 22px', fontSize: 16 }}>GO TO CLOSET</Link>
+          </div>
+        ) : (
+          <div className="cover-wall">
+            {looks.map((l, i) => (
+              <Link key={l.id} to={`/looks/${l.id}`} className="cover-link" style={{ transform: `rotate(${[-2, 1.5, -1, 2][i % 4]}deg)` }}>
+                <CoverCard style={l.cover} title={l.title} pieces={piecesOf(l.itemIds, items)} date={l.createdAt} />
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
+      {error && <Toast text={error} onDone={() => setError('')} />}
     </>
   )
 }
 
 export function SaveLook() {
-  const [style, setStyle] = useState<Cover>('mag')
+  const navigate = useNavigate()
+  const { items } = useItems()
+  const [outfit] = useOutfit()
+  const [style, setStyle] = useState<CoverStyle>('mag')
   const [title, setTitle] = useState('')
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
+  const pieces = piecesOf(outfitIds(outfit), items ?? [])
+
+  async function save() {
+    setSaving(true)
+    try {
+      const look = await api.addLook({ title: title.trim() || 'Untitled look', cover: style, itemIds: pieces.map((p) => p.id) })
+      navigate(`/looks/${look.id}`, { replace: true })
+    } catch (e) {
+      setError(errorText(e))
+      setSaving(false)
+    }
+  }
+
   return (
     <div className="page">
       <Window title="SAVE LOOK">
-        <div className="px label">PICK A COVER STYLE</div>
-        <div className="cover-pick">
-          {(['mag', 'album', 'news'] as Cover[]).map((s) => (
-            <button key={s} className={`cover-opt ${style === s ? 'on' : ''}`} onClick={() => setStyle(s)}>
-              <CoverCard style={s} title={title || 'Solo date'} />
-            </button>
-          ))}
-        </div>
-        <div className="px label">TITLE THIS LOOK</div>
-        <input className="disp" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Solo date" style={{ fontSize: 20, fontWeight: 700, padding: '10px 12px', borderRadius: 8, border: '1px solid #D8C9BE' }} />
-        <Link to="/looks" className="bevel cherry px" style={{ height: 48, fontSize: 16 }}>♥ SAVE TO LOOKS</Link>
+        {items !== null && pieces.length === 0 ? (
+          <div className="empty">
+            <div className="disp">Nothing on yet.</div>
+            <Link to="/" className="bevel cherry px" style={{ padding: '12px 22px', fontSize: 16 }}>GO DRESS UP</Link>
+          </div>
+        ) : (
+          <>
+            <div className="px label">PICK A COVER STYLE</div>
+            <div className="cover-pick">
+              {(['mag', 'album', 'news'] as CoverStyle[]).map((s) => (
+                <button key={s} className={`cover-opt ${style === s ? 'on' : ''}`} onClick={() => setStyle(s)} aria-label={STYLE_NAMES[s]}>
+                  <CoverCard style={s} title={title || 'Solo date'} pieces={pieces} />
+                  <div className="px opt-name">{STYLE_NAMES[s]}</div>
+                </button>
+              ))}
+            </div>
+            <div className="px label">TITLE THIS LOOK</div>
+            <input className="disp name-input" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Solo date" maxLength={40} />
+            <button className="bevel cherry px btn" style={{ flex: 'none' }} disabled={saving} onClick={save}>{saving ? 'SAVING…' : '♥ SAVE TO LOOKS'}</button>
+          </>
+        )}
       </Window>
+      {error && <Toast text={error} onDone={() => setError('')} />}
     </div>
   )
 }
 
 export function LookDetail() {
-  const [style, setStyle] = useState<Cover>('album')
+  const { id } = useParams()
+  const navigate = useNavigate()
+  const { items } = useItems()
+  const [look, setLook] = useState<Look | null | undefined>(undefined)
+  const [style, setStyle] = useState<CoverStyle>('mag')
+  const [flipped, setFlipped] = useState(false)
+  const [confirming, setConfirming] = useState(false)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    if (!id) return
+    api.look(id).then((l) => { setLook(l); setStyle(l.cover) }).catch(() => setLook(null))
+  }, [id])
+
+  if (look === undefined || items === null) return <div className="page"><div className="px label">LOADING…</div></div>
+  if (look === null) {
+    return (
+      <div className="page">
+        <div className="empty">
+          <div className="disp">That look isn't here any more.</div>
+          <Link to="/looks" className="bevel px" style={{ padding: '12px 22px', fontSize: 16 }}>BACK TO LOOKS</Link>
+        </div>
+      </div>
+    )
+  }
+
+  const pieces = piecesOf(look.itemIds, items)
+  const missing = look.itemIds.length - pieces.length
+
+  function wearAgain() {
+    setOutfit((o) => {
+      const cleared = { ...o, acc: { bangles: null, earrings: null, necklaces: null, 'hair-clips': null } }
+      return pieces.reduce(wear, cleared)
+    })
+    navigate('/')
+  }
+
+  async function remove() {
+    try {
+      await api.deleteLook(look!.id)
+      navigate('/looks', { replace: true })
+    } catch (e) {
+      setConfirming(false)
+      setError(errorText(e))
+    }
+  }
+
   return (
     <div className="page">
       <Window title="LOOK DETAIL">
         <div className="chips" style={{ justifyContent: 'center' }}>
-          {(['mag', 'album', 'news'] as Cover[]).map((s) => (
-            <button key={s} className={`chip px ${style === s ? 'on' : ''}`} onClick={() => setStyle(s)}>
-              {{ mag: 'MAGAZINE', album: 'ALBUM', news: 'NEWSPAPER' }[s]}
-            </button>
+          {(['mag', 'album', 'news'] as CoverStyle[]).map((s) => (
+            <button key={s} className={`chip px ${style === s ? 'on' : ''}`} onClick={() => { setStyle(s); setFlipped(false) }}>{STYLE_NAMES[s]}</button>
           ))}
         </div>
-        <div style={{ maxWidth: 320, width: '100%', alignSelf: 'center' }}>
-          <CoverCard style={style} title="Solo date" />
+
+        <div className="detail-cover">
+          {style === 'album' && flipped ? (
+            <button className="cover cover-album cover-back" onClick={() => setFlipped(false)}>
+              <div className="poster masthead">TRACKLIST</div>
+              <ol className="px tracklist">
+                {pieces.map((p) => <li key={p.id}>{p.name}</li>)}
+              </ol>
+              <div className="px cover-title">TAP TO FLIP BACK</div>
+            </button>
+          ) : (
+            <button className="plain cover-btn" onClick={() => style === 'album' && setFlipped(true)} aria-label={style === 'album' ? 'Flip for tracklist' : look.title}>
+              <CoverCard style={style} title={look.title} pieces={pieces} date={look.createdAt} />
+            </button>
+          )}
+          {style === 'album' && !flipped && <div className="px label" style={{ textAlign: 'center' }}>TAP THE COVER FOR THE TRACKLIST</div>}
         </div>
-        <Link to="/" className="bevel cherry px" style={{ height: 46, fontSize: 15 }}>WEAR THIS AGAIN</Link>
-        <Soon phase={5}>the real look, the album tracklist on the back, and loading it back into the Closet.</Soon>
+
+        {missing > 0 && <div className="px label" style={{ textAlign: 'center' }}>{missing} PIECE{missing > 1 ? 'S' : ''} FROM THIS LOOK WERE DELETED</div>}
+        {style !== look.cover && (
+          <button className="bevel px btn" style={{ flex: 'none' }} onClick={() => api.updateLook(look.id, { cover: style }).then(setLook).catch((e) => setError(errorText(e)))}>
+            MAKE {STYLE_NAMES[style]} THE COVER
+          </button>
+        )}
+        <div className="row">
+          <button className="bevel cherry px btn" onClick={wearAgain} disabled={!pieces.length}>WEAR THIS AGAIN</button>
+          <button className="bevel px btn" onClick={() => setConfirming(true)}>DELETE</button>
+        </div>
       </Window>
+
+      {confirming && (
+        <div className="confirm-veil" role="dialog" aria-modal="true">
+          <div className="confirm">
+            <div className="disp confirm-title">Delete this look?</div>
+            <div className="px label">“{look.title}” goes, your pieces stay.</div>
+            <div className="row">
+              <button className="bevel px btn" onClick={() => setConfirming(false)}>CANCEL</button>
+              <button className="bevel cherry px btn" onClick={remove}>DELETE</button>
+            </div>
+          </div>
+        </div>
+      )}
+      {error && <Toast text={error} onDone={() => setError('')} />}
     </div>
   )
 }

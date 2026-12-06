@@ -55,6 +55,7 @@ export const api = {
   looks: () => call<Look[]>('looks'),
   look: (id: string) => call<Look>(`looks/${id}`),
   addLook: (look: Omit<Look, 'id' | 'createdAt'>) => call<Look>('looks', send('POST', look)),
+  updateLook: (id: string, patch: Partial<Look>) => call<Look>(`looks/${id}`, send('PUT', patch)),
   deleteLook: (id: string) => call<{ ok: true }>(`looks/${id}`, { method: 'DELETE' }),
 
   settings: () => call<Settings>('settings'),
