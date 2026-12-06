@@ -20,7 +20,7 @@
   gap: 18px;
   width: min(340px, calc(100vw - 48px));
 }
-[data-theme='dark'] .boot-card, [data-theme='dark'] .unlock-card { background: rgba(14, 11, 12, .92); }
+[data-theme='dark'] .boot-card, [data-theme='dark'] .unlock-card { background: rgba(28, 5, 9, .92); }
 .boot-masthead {
   font-size: 44px;
   font-weight: 700;

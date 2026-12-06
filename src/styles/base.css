@@ -70,10 +70,10 @@ button { font: inherit; color: inherit; }
   background-position: center top;
 }
 :root[data-theme='dark'] .kiss-paper {
-  background-image: linear-gradient(rgba(10, 8, 9, .62), rgba(10, 8, 9, .62)), var(--kiss);
+  background-image: linear-gradient(rgba(28, 5, 9, .6), rgba(28, 5, 9, .6)), var(--kiss);
 }
 :root[data-theme='dark'] .kiss-wall {
-  background-image: linear-gradient(rgba(10, 8, 9, .62), rgba(10, 8, 9, .62)), var(--kiss);
+  background-image: linear-gradient(rgba(28, 5, 9, .6), rgba(28, 5, 9, .6)), var(--kiss);
 }
 .gingham {
   background-color: var(--kiss-bg);
