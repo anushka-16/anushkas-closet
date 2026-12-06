@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
 /* Dark newsprint header with a huge Bodoni title, used on category and list pages. */
@@ -32,4 +32,13 @@ export function Soon({ phase, children }: { phase: number; children: ReactNode }
       <strong>coming in phase {phase}:</strong> {children}
     </div>
   )
+}
+
+/* Pill message for the Errors states: couldn't save, couldn't sync, photo too large. */
+export function Toast({ text, onDone }: { text: string; onDone: () => void }) {
+  useEffect(() => {
+    const t = setTimeout(onDone, 3500)
+    return () => clearTimeout(t)
+  }, [text, onDone])
+  return <div className="toast px" role="status">{text}</div>
 }

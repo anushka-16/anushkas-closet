@@ -1,7 +1,9 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Shell from './layout/Shell'
 import Boot, { bootSeenToday } from './pages/Boot'
-import Unlock, { isUnlocked } from './pages/Unlock'
+import Unlock from './pages/Unlock'
+import { useSession } from './session'
+import { Cherry } from './ui/icons'
 import Closet from './pages/Closet'
 import Wardrobe from './pages/Wardrobe'
 import Category from './pages/Category'
@@ -15,8 +17,12 @@ import './pages/pages.css'
 /* Boot once a day, then the unlock screen, then the closet. */
 function Gate({ children }: { children: JSX.Element }) {
   const { pathname } = useLocation()
+  const { state, failed } = useSession()
   if (!bootSeenToday()) return <Navigate to="/boot" replace state={{ from: pathname }} />
-  if (!isUnlocked()) return <Navigate to="/unlock" replace />
+  if (!state && !failed) {
+    return <div className="checking kiss-paper"><Cherry size={40} /></div>
+  }
+  if (!state?.ok) return <Navigate to="/unlock" replace />
   return children
 }
 

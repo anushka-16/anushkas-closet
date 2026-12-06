@@ -1,0 +1,74 @@
+// Talks to the Netlify function at /api. The session lives in an HttpOnly cookie, so the app
+// never sees or stores the passcode.
+
+import type { Item, Look, Settings } from './types'
+
+export class ApiError extends Error {
+  constructor(public status: number, public code: string, public retryAt?: number) {
+    super(code)
+  }
+}
+
+let onLocked: () => void = () => {}
+export function whenLocked(fn: () => void) {
+  onLocked = fn
+}
+
+async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
+  let res: Response
+  try {
+    res = await fetch(`/api/${path}`, { credentials: 'same-origin', ...init })
+  } catch {
+    throw new ApiError(0, 'offline')
+  }
+  const body = res.headers.get('content-type')?.includes('json') ? await res.json() : null
+  if (!res.ok) {
+    if (res.status === 401 && body?.error === 'locked') onLocked()
+    throw new ApiError(res.status, body?.error ?? 'server', body?.retryAt)
+  }
+  return body as T
+}
+
+const send = (method: string, body: unknown): RequestInit => ({
+  method,
+  headers: { 'content-type': 'application/json' },
+  body: JSON.stringify(body),
+})
+
+export interface SessionState {
+  ok: boolean
+  ready: boolean     // false until CLOSET_PASSCODE is set on Netlify
+  pinLength: number
+}
+
+export const api = {
+  session: () => call<SessionState>('session'),
+  unlock: (passcode: string) => call<{ ok: true }>('unlock', send('POST', { passcode })),
+  lock: () => call<{ ok: true }>('lock', { method: 'POST' }),
+
+  items: () => call<Item[]>('items'),
+  item: (id: string) => call<Item>(`items/${id}`),
+  addItem: (item: Omit<Item, 'id' | 'createdAt'>) => call<Item>('items', send('POST', item)),
+  updateItem: (id: string, patch: Partial<Item>) => call<Item>(`items/${id}`, send('PUT', patch)),
+  deleteItem: (id: string) => call<{ ok: true }>(`items/${id}`, { method: 'DELETE' }),
+
+  looks: () => call<Look[]>('looks'),
+  look: (id: string) => call<Look>(`looks/${id}`),
+  addLook: (look: Omit<Look, 'id' | 'createdAt'>) => call<Look>('looks', send('POST', look)),
+  deleteLook: (id: string) => call<{ ok: true }>(`looks/${id}`, { method: 'DELETE' }),
+
+  settings: () => call<Settings>('settings'),
+  saveSettings: (patch: Partial<Settings>) => call<Settings>('settings', send('PUT', patch)),
+
+  uploadImage: (file: Blob) =>
+    call<{ image: string }>('images', { method: 'POST', headers: { 'content-type': file.type }, body: file }),
+  imageUrl: (key: string) => `/api/images/${key}`,
+}
+
+// Plain-language messages for the Errors states in the design.
+export function errorText(err: unknown) {
+  const code = err instanceof ApiError ? err.code : 'server'
+  if (code === 'offline') return "COULDN'T SAVE — YOU'RE OFFLINE"
+  if (code === 'too-large') return 'PHOTO TOO LARGE'
+  return "COULDN'T SYNC — TRY AGAIN"
+}

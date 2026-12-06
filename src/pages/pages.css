@@ -109,3 +109,21 @@
   gap: 12px;
 }
 .empty .disp { font-size: 24px; font-weight: 700; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  background: var(--title-bg);
+  color: var(--on-dark);
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.35);
+  z-index: 50;
+  white-space: nowrap;
+  animation: toastin .3s;
+}
+@keyframes toastin { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.plain { background: none; border: none; padding: 0; cursor: pointer; font: inherit; color: inherit; }
