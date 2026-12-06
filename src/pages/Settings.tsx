@@ -96,7 +96,7 @@ export function Settings() {
         <div className="px label">APPEARANCE</div>
         <div className="row">
           <button className={`bevel px ${theme === 'light' ? 'cherry' : ''}`} style={{ flex: 1, height: 42 }} onClick={() => setTheme('light')}>☀ LIGHT</button>
-          <button className={`bevel px ${theme === 'dark' ? 'cherry' : ''}`} style={{ flex: 1, height: 42 }} onClick={() => setTheme('dark')}>☾ DARK (BURGUNDY)</button>
+          <button className={`bevel px ${theme === 'dark' ? 'cherry' : ''}`} style={{ flex: 1, height: 42 }} onClick={() => setTheme('dark')}>☾ DARK</button>
         </div>
         <VibeTags />
         <Link to="/settings/photo" className="bevel px" style={{ height: 44, justifyContent: 'space-between', padding: '0 14px' }}>

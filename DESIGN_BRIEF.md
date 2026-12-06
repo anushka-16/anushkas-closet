@@ -227,7 +227,7 @@ Overview screenshots of both boards (the latest pins on each):
 | `newsprint` | Background of the newspaper cover style | a pale pink newsprint |
 | `neon-violet` / `neon-red` | Verdict neon, taken from the "love sick" sign. MATCH glows violet (the heart tube), MIS-MATCH flickers orange-red (the script tube). | sample both from the pin |
 
-Light and dark: light mode is blush and cherry (the pink pins). Dark mode is burgundy, ink and gold (the burgundy luxury collage and the black-and-red vinyl). Design the Closet screen in both. The rest of the screens can be light only for v1.
+Light and dark: light mode is blush and cherry (the pink pins). Dark mode is black, cherry red and silver chrome (the black-and-red vinyl). Never burgundy, never gold or yellow, in dark mode. Design the Closet screen in both. The rest of the screens can be light only for v1.
 
 ### Type (three roles)
 
