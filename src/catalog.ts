@@ -24,6 +24,15 @@ export const CATEGORIES: Category[] = [
   },
 ]
 
+// What one piece is called, for default names like "Red top".
+const SINGULAR: Record<string, string> = {
+  tops: 'top', bottoms: 'bottom', shoes: 'shoes', accessories: 'accessory',
+  skirts: 'skirt', jeans: 'jeans', bangles: 'bangles', earrings: 'earrings', necklaces: 'necklace', 'hair-clips': 'hair clip',
+}
+export function pieceName(category: CategoryKey, sub?: string) {
+  return SINGULAR[sub ?? category] ?? SINGULAR[category]
+}
+
 export function findCategory(key: string | undefined) {
   return CATEGORIES.find((c) => c.key === key)
 }

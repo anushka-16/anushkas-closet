@@ -7,7 +7,7 @@ export interface Item {
   category: CategoryKey
   subcategory?: string        // skirts · jeans · bangles · earrings · necklaces · hair-clips
   name: string
-  colour?: string             // hex, suggested from the photo
+  colour?: string             // colour name (e.g. Red), suggested from the photo
   pattern?: string            // e.g. plain, plaid, stripes, floral
   vibe?: string               // one of the vibe tags
   note?: string               // the sticky note

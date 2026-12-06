@@ -1,0 +1,48 @@
+.btn { flex: 1; height: 46px; font-size: 16px; }
+.btn:disabled { opacity: .55; cursor: default; }
+.big { font-size: 26px; font-weight: 700; }
+.link { color: var(--cherry); font-size: 15px; align-self: center; }
+.link.dim { color: var(--ink-dim); }
+.hint { text-align: center; font-size: 22px; color: var(--ink-dim); }
+
+.dropzone { display: flex; flex-direction: column; gap: 14px; border-radius: 10px; padding: 4px; }
+[data-device='desktop'] .dropzone { border: 2px dashed var(--chrome-dark); padding: 26px; }
+.dropzone.over { background: var(--panel-alt); border-color: var(--cherry); }
+
+/* The cut-out sits on paper with a soft shadow, like a magazine cut-out. */
+.cut-stage {
+  min-height: 300px;
+  border-radius: 9px;
+  background: var(--bg);
+  background-image: var(--grain);
+  border: 2px solid var(--chrome-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.cut-img { max-width: 100%; max-height: 360px; object-fit: contain; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 6px 10px rgba(0,0,0,.25)); }
+.cut-img.small { max-height: 200px; align-self: center; }
+.cut-busy { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.cut-photo { max-width: 100%; max-height: 260px; border-radius: 6px; }
+.cut-photo.dim { opacity: .45; }
+.fail { color: var(--neon-red); font-size: 20px; text-shadow: 0 0 10px var(--neon-red-glow); }
+.bar { width: 220px; height: 10px; border: 2px solid var(--ink); border-radius: 3px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--cherry); transition: width .2s; }
+
+.crop-area { position: relative; touch-action: none; user-select: none; border-radius: 6px; overflow: hidden; cursor: crosshair; }
+.crop-area img { display: block; width: 100%; max-height: 60vh; object-fit: contain; pointer-events: none; }
+.crop-box { position: absolute; border: 2px solid var(--cherry); box-shadow: 0 0 0 9999px rgba(0,0,0,.45); pointer-events: none; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.big-btn { height: 72px; font-size: 22px; }
+.thumb-row { gap: 12px; }
+.thumb { width: 56px; height: 56px; object-fit: contain; border-radius: 6px; background: var(--panel-alt); padding: 4px; }
+
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.swatch { width: 28px; height: 28px; border-radius: 50%; border: none; cursor: pointer; box-shadow: 0 0 0 1px rgba(0,0,0,.25); padding: 0; }
+.swatch.on { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--cherry); }
+.suggest { color: var(--cherry); font-size: 18px; letter-spacing: 0; margin-left: 6px; }
+.name-input { font-size: 18px; padding: 10px 12px; border-radius: 8px; border: 1px solid #D8C9BE; background: #FFFDFB; color: #1B1116; }
+.saved { font-size: 40px; color: var(--cherry); text-align: center; animation: popin .4s; }
+.mini-body > .btn { flex: none; }
