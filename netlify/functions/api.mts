@@ -56,7 +56,8 @@ function sessionCookie(value: string, maxAge: number) {
 }
 
 // Wrong guesses: 5 in a row locks that device for 15 minutes, 10 for a day.
-// Across all devices, 30 wrong guesses in a day locks unlocking for an hour.
+// Across all devices, 30 wrong guesses in a day locks unlocking until that day is over.
+// Devices that are already unlocked keep working.
 interface Attempts { fails: number; lockedUntil: number; dayStart: number; dayFails: number }
 
 async function checkLock(key: string): Promise<Attempts> {
@@ -83,7 +84,7 @@ async function unlock(req: Request, context: Context) {
   if (mine.fails >= 10) mine.lockedUntil = Date.now() + 864e5
   else if (mine.fails % 5 === 0) mine.lockedUntil = Date.now() + 15 * 60e3
   all.dayFails += 1
-  if (all.dayFails >= 30) { all.lockedUntil = Date.now() + 60 * 60e3; all.dayFails = 0 }
+  if (all.dayFails >= 30) all.lockedUntil = all.dayStart + 864e5
   await Promise.all([auth().setJSON(ipKey, mine), auth().setJSON('global', all)])
   const retryAt = Math.max(mine.lockedUntil, all.lockedUntil)
   return json({ error: 'wrong', retryAt: retryAt > Date.now() ? retryAt : undefined }, 401)
