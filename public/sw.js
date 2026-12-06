@@ -2,7 +2,7 @@
 const CACHE = 'closet-shell-v1'
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['/', '/manifest.webmanifest', '/textures/kiss.svg'])))
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['/', '/manifest.webmanifest', '/textures/kiss-print.jpg'])))
   self.skipWaiting()
 })
 

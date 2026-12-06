@@ -54,15 +54,26 @@ button { font: inherit; color: inherit; }
 .chip.on { background: var(--cherry); color: #FBF3EC; }
 
 /* Textures */
-.kiss-wall {
-  background-color: var(--wall);
-  background-image: var(--kiss);
-  background-size: 60px 84px;
-}
+/* The kiss-print photo. On portrait screens it fills the screen; on the wide
+   desk wall it repeats at its own size so it stays sharp, and on a 1470-wide
+   MacBook the joins fall behind the window. */
 .kiss-paper {
   background-color: var(--kiss-bg);
   background-image: var(--kiss);
-  background-size: 48px 67px;
+  background-size: cover;
+  background-position: center;
+}
+.kiss-wall {
+  background-color: var(--kiss-bg);
+  background-image: var(--kiss);
+  background-size: 675px 1200px;
+  background-position: center top;
+}
+:root[data-theme='dark'] .kiss-paper {
+  background-image: linear-gradient(rgba(19, 3, 10, .55), rgba(19, 3, 10, .55)), var(--kiss);
+}
+:root[data-theme='dark'] .kiss-wall {
+  background-image: linear-gradient(rgba(19, 3, 10, .55), rgba(19, 3, 10, .55)), var(--kiss);
 }
 .gingham {
   background-color: var(--kiss-bg);
