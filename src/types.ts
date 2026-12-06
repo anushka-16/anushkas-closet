@@ -42,5 +42,5 @@ export interface Settings {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
-  vibes: ['Date night', 'College', 'Going out', 'Weekend'],
+  vibes: ['Work', 'Date night', 'Going out', 'Weekend'],
 }

@@ -53,7 +53,7 @@ How ours changes it:
 - **Side panels:** the original has leopard print there. Ours uses the kiss-print pattern from my board. The structure stays the same.
 - **Colours:** periwinkle and beige become cherry, blush and ink from my palette. The bevels, the pixel caps and the banner shape stay exactly like the original.
 - **Category strip:** becomes TOPS · BOTTOMS · SHOES · ACCESSORIES, and jumps to that reel when tapped.
-- **Collection field:** shows the active vibe, e.g. "DATE NIGHT" or "COLLEGE", instead of "FALL FASHIONS".
+- **Collection field:** shows the active vibe, e.g. "DATE NIGHT" or "WORK", instead of "FALL FASHIONS".
 
 ### Pin references
 
