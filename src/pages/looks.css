@@ -1,0 +1,39 @@
+.cover {
+  aspect-ratio: 3 / 4;
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+.cover-mag { background: #1B1116; color: #FBF3EC; }
+.cover-mag .masthead { font-size: 30px; font-weight: 700; letter-spacing: 3px; }
+.cover-mag .cover-title { font-style: italic; font-size: 16px; }
+.cover-album { background: linear-gradient(160deg, #8C1D2B, #2A0C10); color: #F3D9A4; }
+.cover-album .masthead { font-size: 24px; letter-spacing: 3px; }
+.cover-album .cover-title { font-size: 12px; color: #D9A6A0; }
+.cover-news { background: var(--newsprint); color: #1B1116; border: 2px solid #1B1116; justify-content: flex-start; gap: 6px; }
+.cover-news .masthead { font-size: 20px; }
+.cover-news .edition { font-size: 10px; border-top: 1px solid #1B1116; border-bottom: 1px solid #1B1116; width: 100%; padding: 2px 0; }
+.cover-news .cover-title { font-size: 20px; font-weight: 700; line-height: 1.1; margin-top: 10px; }
+
+.cover-wall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  opacity: .55;
+}
+[data-device='tablet-portrait'] .cover-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+[data-device='tablet-landscape'] .cover-wall,
+[data-device='desktop'] .cover-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.cover-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cover-opt { padding: 0; border: 3px solid transparent; border-radius: 9px; background: none; cursor: pointer; }
+.cover-opt.on { border-color: var(--cherry); }
+.cover-opt .cover .masthead { font-size: 14px; }
+.cover-opt .cover .cover-title { font-size: 10px; }

@@ -1,0 +1,51 @@
+.boot, .unlock {
+  position: fixed;
+  inset: 0;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.boot-card, .unlock-card {
+  background: rgba(251, 243, 236, .9);
+  border: 3px solid var(--chrome-dark);
+  border-radius: var(--r-window);
+  box-shadow: var(--shadow-window);
+  padding: 30px 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: min(340px, calc(100vw - 48px));
+}
+[data-theme='dark'] .boot-card, [data-theme='dark'] .unlock-card { background: rgba(28, 5, 9, .92); }
+.boot-masthead {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: .95;
+  text-align: center;
+  color: var(--cherry);
+  letter-spacing: -1px;
+}
+.boot-bar {
+  display: flex;
+  gap: 3px;
+  padding: 4px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+}
+.boot-bar span { width: 11px; height: 14px; background: transparent; }
+.boot-bar span.on { background: var(--cherry); }
+.boot-line { font-size: 17px; color: var(--ink); }
+.boot-skip { font-size: 13px; color: var(--ink-dim); }
+
+/* Unlock */
+.unlock { cursor: default; }
+.unlock-title { font-size: 30px; font-weight: 700; color: var(--ink); text-align: center; }
+.pin-dots { display: flex; gap: 14px; }
+.pin-dots span { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); }
+.pin-dots span.on { background: var(--cherry); border-color: var(--cherry); }
+.keypad { display: grid; grid-template-columns: repeat(3, 64px); gap: 12px; }
+.keypad .bevel { height: 52px; font-family: var(--font-px); font-size: 26px; }

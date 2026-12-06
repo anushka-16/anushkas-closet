@@ -1,0 +1,64 @@
+/* Colour, type and texture tokens, taken from the Claude Design component sheet. */
+
+:root {
+  --cherry: #C8102E;
+  --cherry-deep: #7A0A1C;
+  --bg: #FBF3EC;          /* paper */
+  --panel: #F7C9D4;       /* blush */
+  --panel-alt: #FCE8ED;
+  --ink: #1B1116;
+  --ink-dim: #6B4F55;
+  --on-dark: #F3E6D8;
+  --on-dark-dim: rgba(201, 175, 166, .7);
+  --chrome: #C7CDD6;
+  --chrome-dark: #8B93A1;
+  --title-bg: #1B1116;
+  --wall: #7C1320;        /* burgundy wall behind the window */
+  --kiss-bg: #F7E4D8;
+  --gold: #D8B65A;
+  --newsprint: #F6DCE2;
+  --neon-violet: #8B7CF6;
+  --neon-violet-glow: rgba(139, 124, 246, .55);
+  --neon-red: #FF5A36;
+  --neon-red-glow: rgba(255, 90, 54, .55);
+  --gingham: rgba(166, 20, 42, .42);
+  --polaroid: #FFFFFF;
+  --clip: #2A2A2A;
+
+  --font-px: 'VT323', monospace;
+  --font-disp: 'Bodoni Moda', serif;
+  --font-poster: 'Bebas Neue', sans-serif;
+  --font-script: 'Caveat', cursive;
+  --font-black: 'Pirata One', serif;
+
+  --r-frame: 4px;
+  --r-card: 8px;
+  --r-window: 14px;
+
+  --bevel: inset 1px 1px 0 rgba(255,255,255,.55), inset -1px -1px 0 rgba(0,0,0,.35), 0 2px 2px rgba(0,0,0,.25);
+  --bevel-pressed: inset -1px -1px 0 rgba(255,255,255,.4), inset 1px 1px 0 rgba(0,0,0,.35);
+  --shadow-window: 0 24px 60px rgba(0,0,0,.45);
+  --shadow-card: 0 4px 10px rgba(0,0,0,.15);
+
+  --kiss: url('/textures/kiss.svg');
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Dark mode: burgundy, ink and gold (the burgundy luxury collage). */
+:root[data-theme='dark'] {
+  --cherry: #E23B52;
+  --bg: #1C0509;
+  --panel: #2B0E16;
+  --panel-alt: #230A10;
+  --ink: #F3E6D8;
+  --ink-dim: #C9AFA6;
+  --chrome: #B89550;
+  --chrome-dark: #6E4F24;
+  --title-bg: #0F0205;
+  --wall: #13030A;
+  --kiss-bg: #3A1016;
+  --neon-violet: #A98CFF;
+  --neon-violet-glow: rgba(169, 140, 255, .65);
+  --neon-red-glow: rgba(255, 90, 54, .65);
+  --polaroid: #F3E6D8;
+}
