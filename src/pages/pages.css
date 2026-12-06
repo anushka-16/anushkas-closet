@@ -129,3 +129,21 @@
 .plain { background: none; border: none; padding: 0; cursor: pointer; font: inherit; color: inherit; }
 .polaroid .shot.filled { border: none; background: #FBF8F4; padding: 8px; }
 .polaroid .shot.filled img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,.18)); }
+.piece { display: flex; flex-direction: column; }
+.piece-link { text-decoration: none; }
+.dress-with { font-size: 11px; color: var(--cherry); text-decoration: none; margin-top: 4px; letter-spacing: .5px; }
+.chip .count { opacity: .6; margin-left: 3px; }
+
+.sub-chips .chip { font-size: 12px; padding: 4px 11px; }
+.swatch { width: 22px; height: 22px; border-radius: 50%; border: none; cursor: pointer; padding: 0; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+.swatch.on { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--cherry); }
+
+/* Desktop wire-grid wall with flowers */
+.wire-wall { position: relative; padding-bottom: 96px; }
+.wire { position: relative; }
+.flowers { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.flowers span { position: absolute; display: block; filter: drop-shadow(0 2px 2px rgba(0,0,0,.15)); }
+.dried-row { position: absolute; left: 0; right: 0; bottom: 0; height: 100px; pointer-events: none; }
+.dried { position: absolute; top: 0; display: flex; flex-direction: column; align-items: center; transform-origin: top center; animation: sway 4s ease-in-out infinite; }
+.dried .thread { width: 1px; background: #A9A092; }
+@keyframes sway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }

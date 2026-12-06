@@ -62,6 +62,7 @@ export const api = {
 
   uploadImage: (file: Blob) =>
     call<{ image: string }>('images', { method: 'POST', headers: { 'content-type': file.type }, body: file }),
+  deleteImage: (key: string) => call<{ ok: true }>(`images/${key}`, { method: 'DELETE' }),
   imageUrl: (key: string) => `/api/images/${key}`,
 }
 

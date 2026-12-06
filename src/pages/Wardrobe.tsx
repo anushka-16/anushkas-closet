@@ -1,35 +1,32 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { api, errorText } from '../api'
+import { CATEGORIES, findCategory } from '../catalog'
 import { COLOURS } from '../cutout'
+import { useItems } from '../data'
 import { useDevice } from '../device'
-import type { Item } from '../types'
-import { PageHeader, Soon, Toast } from '../ui/bits'
-
-const FILTERS = ['all', 'tops', 'bottoms', 'shoes', 'accessories']
+import { PageHeader, Toast } from '../ui/bits'
+import { HangingDried, WireFlowers } from '../ui/flowers'
+import { PieceCard } from '../ui/PieceCard'
 
 export default function Wardrobe() {
   const device = useDevice()
-  const [items, setItems] = useState<Item[] | null>(null)
+  const { items, error, clearError } = useItems()
   const [filter, setFilter] = useState('all')
+  const [sub, setSub] = useState('all')
   const [colour, setColour] = useState<string | null>(null)
-  const [error, setError] = useState('')
 
-  useEffect(() => {
-    api.items().then(setItems).catch((e) => { setItems([]); setError(errorText(e)) })
-  }, [])
-
-  const shown = (items ?? []).filter((it) => (filter === 'all' || it.category === filter) && (!colour || it.colour === colour))
+  const category = findCategory(filter)
+  const shown = (items ?? []).filter(
+    (it) =>
+      (filter === 'all' || it.category === filter) &&
+      (sub === 'all' || it.subcategory === sub) &&
+      (!colour || it.colour === colour),
+  )
   const usedColours = COLOURS.filter((c) => items?.some((it) => it.colour === c.name))
 
   const grid = (
     <div className="grid">
-      {shown.map((it) => (
-        <Link key={it.id} to={`/item/${it.id}`} className="polaroid" style={{ textDecoration: 'none' }}>
-          <div className="shot filled"><img src={api.imageUrl(it.image)} alt="" loading="lazy" /></div>
-          <div className="px name">{it.name}</div>
-        </Link>
-      ))}
+      {shown.map((it) => <PieceCard key={it.id} item={it} />)}
     </div>
   )
 
@@ -38,12 +35,19 @@ export default function Wardrobe() {
       <PageHeader title="Wardrobe" right={items ? `${items.length} PIECE${items.length === 1 ? '' : 'S'}` : ''} />
       <div className="page">
         <div className="chips">
-          {FILTERS.map((f) => (
-            <button key={f} className={`chip px ${filter === f ? 'on' : ''}`} onClick={() => setFilter(f)}>
-              {f === 'accessories' ? 'ACC.' : f.toUpperCase()}
+          {[{ key: 'all', label: 'ALL' }, ...CATEGORIES.map((c) => ({ key: c.key, label: c.key === 'accessories' ? 'ACC.' : c.label.toUpperCase() }))].map((f) => (
+            <button key={f.key} className={`chip px ${filter === f.key ? 'on' : ''}`} onClick={() => { setFilter(f.key); setSub('all') }}>
+              {f.label}
             </button>
           ))}
         </div>
+        {category && category.subs.length > 0 && (
+          <div className="chips sub-chips">
+            {[{ key: 'all', label: 'All' }, ...category.subs].map((s) => (
+              <button key={s.key} className={`chip px ${sub === s.key ? 'on' : ''}`} onClick={() => setSub(s.key)}>{s.label.toUpperCase()}</button>
+            ))}
+          </div>
+        )}
         {usedColours.length > 0 && (
           <div className="row" style={{ flexWrap: 'wrap' }}>
             <span className="px label">COLOUR</span>
@@ -51,7 +55,7 @@ export default function Wardrobe() {
               <button
                 key={c.name}
                 className={`swatch ${colour === c.name ? 'on' : ''}`}
-                style={{ background: c.hex, width: 22, height: 22, borderRadius: '50%', border: 'none', cursor: 'pointer', boxShadow: colour === c.name ? '0 0 0 2px var(--bg), 0 0 0 4px var(--cherry)' : '0 0 0 1px rgba(0,0,0,.25)' }}
+                style={{ background: c.hex }}
                 onClick={() => setColour(colour === c.name ? null : c.name)}
                 aria-label={c.name}
                 title={c.name}
@@ -71,13 +75,18 @@ export default function Wardrobe() {
         ) : shown.length === 0 ? (
           <div className="empty"><div className="disp">Nothing here yet.</div></div>
         ) : device === 'desktop' ? (
-          <div className="wire">{grid}</div>
+          <div className="wire-wall">
+            <div className="wire">
+              <WireFlowers />
+              {grid}
+            </div>
+            <HangingDried />
+          </div>
         ) : (
           grid
         )}
-        <Soon phase={4}>item details, edit and delete, category pages, and flowers on the desktop wire grid.</Soon>
       </div>
-      {error && <Toast text={error} onDone={() => setError('')} />}
+      {error && <Toast text={error} onDone={clearError} />}
     </>
   )
 }

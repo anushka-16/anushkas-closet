@@ -1,0 +1,58 @@
+/* Item detail: the "now playing" card */
+.np { display: grid; grid-template-columns: 1fr; gap: 18px; }
+[data-device='tablet-landscape'] .np,
+[data-device='desktop'] .np { grid-template-columns: minmax(0, 300px) 1fr; gap: 32px; }
+
+.np-art {
+  aspect-ratio: 1;
+  border-radius: 14px;
+  background: var(--panel);
+  background-image: var(--grain);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.2);
+  max-width: 340px;
+  width: 100%;
+  justify-self: center;
+}
+.np-art img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 8px 12px rgba(0,0,0,.28)); }
+
+.np-info { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.np-name { font-size: 30px; font-weight: 700; line-height: 1.1; }
+.np-track { height: 6px; border-radius: 3px; background: var(--panel-alt); overflow: hidden; }
+.np-track span { display: block; height: 100%; background: var(--cherry); }
+.np-controls { display: flex; align-items: center; gap: 14px; }
+.ctl-lg { width: 44px; height: 36px; font-size: 12px; }
+.ctl-lg.play { width: 54px; height: 44px; font-size: 18px; }
+.np-controls .counter { font-size: 16px; color: var(--ink-dim); }
+.note { font-size: 19px; padding: 10px 12px; min-height: 66px; resize: none; }
+
+.edit { display: flex; flex-direction: column; gap: 10px; }
+
+/* Outfit recipe card, like a recipe card from the pins */
+.recipe-wrap { display: flex; justify-content: center; }
+.recipe {
+  width: min(380px, 100%);
+  background: linear-gradient(180deg, #C94A3A, #9C2E22);
+  border: 3px solid #7A2318;
+  border-radius: 18px;
+  padding: 24px;
+  color: #FBE3D6;
+  box-shadow: 0 14px 28px rgba(0,0,0,.3);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.recipe-head { display: flex; justify-content: space-between; font-size: 15px; letter-spacing: 2px; }
+.recipe-today { text-align: center; font-size: 34px; margin-top: 10px; }
+.recipe-title { text-align: center; font-size: 46px; letter-spacing: 2px; margin-top: -10px; }
+.recipe-list { list-style: none; padding: 0; margin: 6px 0; font-size: 18px; line-height: 2; letter-spacing: 1px; }
+.recipe-empty { font-size: 15px; text-align: center; line-height: 1.5; margin: 10px 0; }
+.recipe-btn { height: 44px; font-size: 15px; background: #FBE3D6; color: #7A2318; margin-top: 10px; }
+
+/* Delete confirmation */
+.confirm-veil { position: fixed; inset: 0; background: rgba(27,17,22,.6); display: flex; align-items: center; justify-content: center; z-index: 40; padding: 20px; }
+.confirm { width: min(420px, 100%); background: var(--bg); border-radius: 14px; padding: 26px; display: flex; flex-direction: column; gap: 14px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,.4); }
+.confirm-title { font-size: 24px; font-weight: 700; }

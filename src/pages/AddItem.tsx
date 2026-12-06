@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { api, errorText } from '../api'
 import { CATEGORIES, pieceName, type Category } from '../catalog'
 import { COLOURS, PATTERNS, asIs, finish, nearestColour, prepare, removeBackground, type Rect } from '../cutout'
+import { itemAdded } from '../data'
 import { useDevice } from '../device'
 import { Toast, Window } from '../ui/bits'
 import { Record as Vinyl } from '../ui/icons'
@@ -156,6 +157,7 @@ export default function AddItem() {
         vibe,
         image,
       })
+      itemAdded()
       setStep('saved')
     } catch (e) {
       setError(errorText(e))
