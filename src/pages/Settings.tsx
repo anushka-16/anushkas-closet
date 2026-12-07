@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { api, errorText } from '../api'
 import { useSession } from '../session'
 import { useTheme } from '../theme'
-import { Soon, Toast, Window } from '../ui/bits'
+import { Toast, Window } from '../ui/bits'
 
 /* Vibe tags: tap one to rename it, ✕ to remove it. Saved online so every device sees them. */
 function VibeTags() {
@@ -105,27 +105,6 @@ export function Settings() {
         <button className="bevel ink px" style={{ height: 44 }} onClick={() => lockNow().then(() => navigate('/unlock', { replace: true }))}>
           LOCK CLOSET
         </button>
-      </Window>
-    </div>
-  )
-}
-
-export function PhotoSetup() {
-  return (
-    <div className="page">
-      <Window title="MY PHOTO">
-        <div className="disp" style={{ fontSize: 24, fontWeight: 700 }}>One full-length photo.</div>
-        <div className="sticky" style={{ padding: 12, fontSize: 19, lineHeight: 1.3 }}>
-          stand straight, arms a little away from your body, plain wall, whole body in frame, fitted clothes
-        </div>
-        <div className="polaroid" style={{ alignSelf: 'center', width: 160 }}>
-          <div className="shot script" style={{ aspectRatio: '1 / 1.6' }}>you</div>
-        </div>
-        <div className="row">
-          <button className="bevel cherry px" style={{ flex: 1, height: 46 }}>USE THIS PHOTO</button>
-          <button className="bevel px" style={{ flex: 1, height: 46 }}>TRY AGAIN</button>
-        </div>
-        <Soon phase={7}>upload your photo and tap your shoulders, neck, waist, wrists and feet once.</Soon>
       </Window>
     </div>
   )

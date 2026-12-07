@@ -137,7 +137,8 @@ async function settings(req: Request) {
   const current = ((await store.get('settings', { type: 'json' })) as Settings | null) ?? DEFAULT_SETTINGS
   if (req.method === 'GET') return json(current)
   if (req.method === 'PUT') {
-    const next = { ...current, ...((await req.json()) as Partial<Settings>) }
+    const next: Record<string, unknown> = { ...current, ...((await req.json()) as Partial<Settings>) }
+    for (const k of Object.keys(next)) if (next[k] === null) delete next[k] // null removes a setting
     await store.setJSON('settings', next)
     return json(next)
   }

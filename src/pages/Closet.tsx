@@ -4,7 +4,7 @@ import { api } from '../api'
 import { ACCESSORY_TABS } from '../catalog'
 import { useItems } from '../data'
 import { useDevice } from '../device'
-import { ACC_KEYS, outfitIds, reconcile, reelPieces, shuffle, useOutfit, wear, type AccKey, type Outfit, type Slot } from '../outfit'
+import { ACC_KEYS, outfitIds, reconcile, reelPieces, shuffle, stepSlot, useOutfit, wear, type AccKey, type Outfit, type Slot } from '../outfit'
 import { judge } from '../rules'
 import type { Item } from '../types'
 import { Verdict } from '../ui/Verdict'
@@ -120,10 +120,7 @@ export default function Closet() {
         const n = ((i + 1 + dir) % (pool.length + 1) + pool.length + 1) % (pool.length + 1) - 1
         return { ...o, acc: { ...o.acc, [accTab]: n < 0 ? null : pool[n].id } }
       }
-      const pool = reelPieces(all, key, o.bottomsFilter)
-      if (!pool.length) return o
-      const i = Math.max(0, pool.findIndex((it) => it.id === o.pick[key]))
-      return { ...o, pick: { ...o.pick, [key]: pool[(i + dir + pool.length) % pool.length].id } }
+      return stepSlot(o, all, key, dir)
     })
   }, [all, accTab, setOutfit])
 

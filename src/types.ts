@@ -28,6 +28,7 @@ export interface Look {
 
 export interface BodyPoints {
   // Positions on my photo as fractions of its width and height (0 to 1).
+  head: [number, number]
   neck: [number, number]
   shoulderL: [number, number]
   shoulderR: [number, number]
@@ -39,7 +40,7 @@ export interface BodyPoints {
 
 export interface Settings {
   vibes: string[]
-  photo?: { image: string; points?: BodyPoints }
+  photo?: { image: string; aspect: number; points?: BodyPoints }   // aspect = width / height
 }
 
 export const DEFAULT_SETTINGS: Settings = {

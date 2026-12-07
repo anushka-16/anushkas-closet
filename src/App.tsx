@@ -11,7 +11,8 @@ import ItemDetail from './pages/ItemDetail'
 import AddItem from './pages/AddItem'
 import { LookDetail, Looks, SaveLook } from './pages/Looks'
 import AutoDress from './pages/AutoDress'
-import { PhotoSetup, Settings } from './pages/Settings'
+import PhotoSetup from './pages/PhotoSetup'
+import { Settings } from './pages/Settings'
 import './pages/pages.css'
 
 /* Boot once a day, then the unlock screen, then the closet. */

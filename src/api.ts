@@ -59,7 +59,8 @@ export const api = {
   deleteLook: (id: string) => call<{ ok: true }>(`looks/${id}`, { method: 'DELETE' }),
 
   settings: () => call<Settings>('settings'),
-  saveSettings: (patch: Partial<Settings>) => call<Settings>('settings', send('PUT', patch)),
+  // null removes a setting (e.g. the photo).
+  saveSettings: (patch: { [K in keyof Settings]?: Settings[K] | null }) => call<Settings>('settings', send('PUT', patch)),
 
   uploadImage: (file: Blob) =>
     call<{ image: string }>('images', { method: 'POST', headers: { 'content-type': file.type }, body: file }),

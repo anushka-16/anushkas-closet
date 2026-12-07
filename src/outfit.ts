@@ -87,6 +87,14 @@ export function wear(o: Outfit, item: Item): Outfit {
   return { ...o, bottomsFilter, pick: { ...o.pick, [slot]: item.id } }
 }
 
+/* Flip a clothes reel one piece forwards or backwards. */
+export function stepSlot(o: Outfit, items: Item[], slot: Slot, dir: number): Outfit {
+  const pool = reelPieces(items, slot, o.bottomsFilter)
+  if (!pool.length) return o
+  const i = Math.max(0, pool.findIndex((it) => it.id === o.pick[slot]))
+  return { ...o, pick: { ...o.pick, [slot]: pool[(i + dir + pool.length) % pool.length].id } }
+}
+
 /* DRESS ME: a random piece in every reel that isn't locked. Accessories may land on "none". */
 export function shuffle(o: Outfit, items: Item[]): Outfit {
   // Weighted pick: favourites and her favourite colours come up more often.

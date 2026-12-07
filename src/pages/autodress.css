@@ -1,0 +1,133 @@
+/* AUTO DRESS and My photo: my photo with the outfit on it, like the last frame of the Cher stills */
+
+/* The fitted photo. Children are positioned in % of the photo. */
+.body-stage { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.body { position: relative; flex: none; }
+.body-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-select: none; }
+
+.worn { position: absolute; display: flex; justify-content: center; pointer-events: none; }
+.worn-top { align-items: flex-start; }
+.worn-bottom { align-items: flex-end; }
+.worn-center { align-items: center; }
+.worn img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 0 1.2px #fff) drop-shadow(0 4px 6px rgba(0,0,0,.28)); }
+/* Earrings photographed as a pair: one half on each ear */
+.worn.half { overflow: hidden; justify-content: flex-start; }
+.worn.half img { max-width: none; width: 200%; height: auto; max-height: none; flex: none; }
+.worn.half-right img { margin-left: -100%; }
+.body-stage.spin .worn img { animation: flickin .14s linear infinite; }
+
+/* AUTO DRESS page */
+.ad-panel {
+  background: var(--panel);
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) 14px;
+  gap: 0 10px;
+  padding: 12px 0;
+  flex: 1;
+  min-height: 0;
+}
+.closet-tablet-portrait .ad-panel { grid-template-columns: 34px minmax(0, 1fr) 34px; gap: 0 16px; }
+.closet-tablet-landscape .ad-panel,
+.closet-desktop .ad-panel { grid-template-columns: minmax(150px, 1fr) minmax(0, 420px) minmax(150px, 1fr); gap: 0 18px; padding: 16px 18px; }
+.ad-side { border-radius: 4px; position: relative; }
+.ad-side-btns { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 10px; }
+
+.ad-centre { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+.ad-photo {
+  position: relative;
+  background-color: var(--panel-alt);
+  border: 2px solid var(--chrome-dark);
+  border-radius: 9px;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.35);
+  height: max(400px, calc(100dvh - 400px));
+  padding: 10px;
+  display: flex;
+  overflow: hidden;
+}
+.closet-tablet-portrait .ad-photo { height: max(520px, calc(100dvh - 430px)); }
+.closet-tablet-landscape .ad-photo { height: max(420px, calc(100dvh - 330px)); }
+.closet-desktop .ad-photo { height: max(380px, calc(100dvh - 300px)); }
+
+.swipe-layer { position: absolute; inset: 0; z-index: 20; touch-action: pan-y; }
+.ad-loading {
+  position: absolute; inset: 0; z-index: 30;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: color-mix(in srgb, var(--panel-alt) 88%, transparent);
+  font-size: 26px; color: var(--ink);
+}
+
+.ad-reels { display: flex; gap: 6px; justify-content: space-between; }
+.ad-reel { display: flex; align-items: center; gap: 4px; flex: 1; justify-content: center; padding: 3px; border-radius: 6px; }
+.ad-reel span { font-size: 13px; min-width: 46px; text-align: center; }
+.ad-reel.active { box-shadow: 0 0 0 2px var(--cherry); }
+.ad-tip { font-size: 11px; color: var(--ink-dim); text-align: center; }
+.ad-tip a { color: var(--cherry); }
+
+.ad-btn { height: 58px; font-size: 18px; line-height: 1; text-align: center; }
+.ad-dress { font-size: 22px; box-shadow: var(--bevel), 0 0 18px rgba(200,16,46,.35); }
+.ad-save { height: 44px; font-size: 15px; }
+.ad-btns { background: var(--panel); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 22px 14px; }
+.ad-btns .ad-save { grid-column: 1 / -1; }
+.closet-phone .ad-btns { padding: 0 14px 12px; gap: 8px; }
+.closet-phone .ad-btn { height: 50px; font-size: 16px; }
+.closet-phone .ad-dress { font-size: 19px; }
+.closet-phone .ad-save { height: 40px; }
+.autodress .verdict-box { min-height: 52px; }
+.closet-phone.autodress .verdict { font-size: 22px; }
+
+/* My photo setup */
+.howto { display: flex; gap: 16px; align-items: center; }
+.pose { width: 74px; flex: none; color: var(--ink); }
+.pose circle { fill: var(--ink-dim); }
+.pose circle.on { fill: var(--cherry); }
+.howto-list { margin: 0; padding-left: 18px; font-size: 16px; line-height: 1.45; }
+.private-note { font-size: 13px; color: var(--ink-dim); }
+.cutting { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 30px 0; text-align: center; }
+.preview-stage { height: min(56vh, 520px); background: var(--panel-alt); border-radius: 9px; padding: 10px; }
+.remove-photo { color: var(--cherry); font-size: 14px; text-decoration: underline; align-self: center; }
+
+.mark { display: flex; flex-direction: column-reverse; gap: 14px; }
+[data-device='tablet-landscape'] .mark,
+[data-device='desktop'] .mark { flex-direction: row; align-items: stretch; }
+.mark-side { display: flex; flex-direction: column; gap: 10px; }
+[data-device='tablet-landscape'] .mark-side,
+[data-device='desktop'] .mark-side { width: 280px; flex: none; }
+.mark-stage { height: min(68vh, 640px); background: var(--panel-alt); border-radius: 9px; padding: 10px; flex: none; }
+[data-device='tablet-landscape'] .mark-stage,
+[data-device='desktop'] .mark-stage { flex: 1; width: auto; }
+[data-device='phone'] .mark-stage { height: 62vh; }
+.point-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.point-chips .chip { cursor: pointer; font-size: 13px; }
+.point-chips .chip.on { background: var(--cherry); color: #FBF3EC; border-color: var(--cherry); }
+.mark-hint { display: flex; align-items: center; gap: 12px; }
+.mark-hint .pose { width: 44px; }
+.mark-hint .script { font-size: 22px; line-height: 1.1; }
+
+.mark-layer { position: absolute; inset: 0; touch-action: none; cursor: crosshair; }
+.dot {
+  position: absolute;
+  width: 18px; height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--ink-dim);
+  box-shadow: 0 2px 5px rgba(0,0,0,.35);
+  cursor: grab;
+}
+.dot.on { border-color: var(--cherry); background: var(--cherry); width: 22px; height: 22px; margin: -11px 0 0 -11px; z-index: 2; }
+.dot::after { content: ''; position: absolute; inset: -12px; } /* bigger finger target */
+.dot-label {
+  position: absolute; left: 16px; top: -6px;
+  font-size: 11px; white-space: nowrap;
+  background: var(--title-bg); color: var(--on-dark);
+  padding: 1px 5px; border-radius: 3px;
+  pointer-events: none;
+  opacity: .8;
+}
+.dot.on .dot-label { opacity: 1; background: var(--cherry); }
+
+[data-device='phone'] .dot:not(.on) .dot-label { display: none; }
+.closet-phone .ad-reels { gap: 2px; }
+.closet-phone .ad-reel { gap: 2px; padding: 2px 0; }
+.closet-phone .ad-reel span { font-size: 11px; min-width: 38px; }
+.closet-phone .ad-reel .ctl { width: 24px; }
