@@ -136,7 +136,17 @@ export default function ItemDetail() {
                 <EditPiece item={item} vibes={vibes} onDone={(patch) => { setEditing(false); if (patch) save(patch) }} />
               ) : (
                 <>
-                  <div className="disp np-name">{item.name}</div>
+                  <div className="np-title">
+                    <div className="disp np-name">{item.name}</div>
+                    <button
+                      className={`fav ${item.favourite ? 'on' : ''}`}
+                      onClick={() => save({ favourite: !item.favourite })}
+                      aria-pressed={!!item.favourite}
+                      aria-label={item.favourite ? 'Remove from favourites' : 'Add to favourites'}
+                    >
+                      {item.favourite ? '♥' : '♡'}
+                    </button>
+                  </div>
                   <div className="px label">{[cat?.label, subLabel, item.vibe].filter(Boolean).join(' · ').toUpperCase()}</div>
                   <div className="chips">
                     {item.colour && <span className="chip px">COLOUR: {item.colour.toUpperCase()}</span>}

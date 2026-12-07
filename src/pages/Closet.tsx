@@ -4,8 +4,10 @@ import { api } from '../api'
 import { ACCESSORY_TABS } from '../catalog'
 import { useItems } from '../data'
 import { useDevice } from '../device'
-import { ACC_KEYS, reconcile, reelPieces, shuffle, useOutfit, wear, type AccKey, type Outfit, type Slot } from '../outfit'
+import { ACC_KEYS, outfitIds, reconcile, reelPieces, shuffle, useOutfit, wear, type AccKey, type Outfit, type Slot } from '../outfit'
+import { judge } from '../rules'
 import type { Item } from '../types'
+import { Verdict } from '../ui/Verdict'
 import { Cherry, GearIcon, Record as Vinyl } from '../ui/icons'
 import './closet.css'
 
@@ -188,6 +190,7 @@ export default function Closet() {
   const accPool = reelPieces(all, accTab)
   const accPiece = byId(outfit.acc[accTab])
   const worn = ACC_KEYS.map((k) => byId(outfit.acc[k])).filter((x): x is Item => !!x)
+  const verdict = judge(outfitIds(outfit).map(byId).filter((x): x is Item => !!x))
 
   return (
     <div className={`closet closet-${device}`}>
@@ -246,14 +249,13 @@ export default function Closet() {
 
           <aside className="closet-side">
             <div className="verdict-box" aria-live="polite">
-              {spinning ? <Vinyl size={64} /> : <div className="verdict px">— — —</div>}
+              {spinning ? <Vinyl size={64} /> : <Verdict verdict={verdict} />}
             </div>
             <button className="bevel cherry poster dress-me" onClick={dressMe} disabled={spinning}>DRESS ME</button>
             <div className="row">
               <Link to="/auto-dress" className="bevel poster side-btn">AUTO DRESS</Link>
               <Link to="/looks/save" className="bevel poster side-btn">♥ SAVE LOOK</Link>
             </div>
-            <div className="px verdict-note">MATCH! / MIS-MATCH! ARRIVES WITH YOUR RULES</div>
             {device === 'desktop' && <div className="px keys">← → FLIP · ↑ ↓ REEL · SPACE DRESS ME · S SAVE</div>}
           </aside>
         </div>

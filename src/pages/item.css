@@ -56,3 +56,6 @@
 .confirm-veil { position: fixed; inset: 0; background: rgba(27,17,22,.6); display: flex; align-items: center; justify-content: center; z-index: 40; padding: 20px; }
 .confirm { width: min(420px, 100%); background: var(--bg); border-radius: 14px; padding: 26px; display: flex; flex-direction: column; gap: 14px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,.4); }
 .confirm-title { font-size: 24px; font-weight: 700; }
+.np-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.fav { background: none; border: none; cursor: pointer; font-size: 30px; line-height: 1; color: var(--ink-dim); padding: 2px; }
+.fav.on { color: var(--cherry); animation: popin .3s; }

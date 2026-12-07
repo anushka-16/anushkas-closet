@@ -11,6 +11,7 @@ export interface Item {
   pattern?: string            // e.g. plain, plaid, stripes, floral
   vibe?: string               // one of the vibe tags
   note?: string               // the sticky note
+  favourite?: boolean         // ♥ pieces DRESS ME picks more often
   image: string               // key of the cut-out in image storage
   createdAt: string
 }

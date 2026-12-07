@@ -2,6 +2,7 @@
 // Kept on this device so it's still there when you come back to the Closet or save the look.
 
 import { useEffect, useState } from 'react'
+import { weight } from './rules'
 import type { Item } from './types'
 
 export type Slot = 'tops' | 'bottoms' | 'shoes'
@@ -88,7 +89,13 @@ export function wear(o: Outfit, item: Item): Outfit {
 
 /* DRESS ME: a random piece in every reel that isn't locked. Accessories may land on "none". */
 export function shuffle(o: Outfit, items: Item[]): Outfit {
-  const rand = <T,>(arr: T[]) => arr[Math.floor(Math.random() * arr.length)]
+  // Weighted pick: favourites and her favourite colours come up more often.
+  const rand = (arr: Item[]) => {
+    const total = arr.reduce((t, p) => t + weight(p), 0)
+    let r = Math.random() * total
+    for (const p of arr) { r -= weight(p); if (r <= 0) return p }
+    return arr[arr.length - 1]
+  }
   const pick = { ...o.pick }
   for (const s of SLOTS) {
     if (o.locked[s]) continue

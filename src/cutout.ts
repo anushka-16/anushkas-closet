@@ -125,6 +125,7 @@ export const COLOURS: { name: string; hex: string }[] = [
   { name: 'Red', hex: '#C8102E' },
   { name: 'Burgundy', hex: '#7C1320' },
   { name: 'Pink', hex: '#F2A7BB' },
+  { name: 'Magenta', hex: '#C2177A' },
   { name: 'White', hex: '#F7F4EF' },
   { name: 'Cream', hex: '#EDE0C8' },
   { name: 'Beige', hex: '#C9B08F' },
