@@ -4,7 +4,7 @@
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto'
 import { getStore } from '@netlify/blobs'
 import type { Config, Context } from '@netlify/functions'
-import { DEFAULT_SETTINGS, type Item, type Look, type Settings } from '../../src/types'
+import { DEFAULT_SETTINGS, type Example, type Item, type Look, type Settings } from '../../src/types'
 
 const COOKIE = 'closet_session'
 const SESSION_DAYS = 365
@@ -187,6 +187,9 @@ export default async (req: Request, context: Context) => {
     if (!hasSession(req)) return json({ error: 'locked' }, 401)
     if (resource === 'items') return await collection<Item>(req, 'items', id)
     if (resource === 'looks') return await collection<Look>(req, 'looks', id)
+    if (resource === 'votes') return await collection<Example>(req, 'votes', id)
+    // Outfits read from old photos: descriptions only, loaded from the back end. The photos aren't stored.
+    if (resource === 'photo-outfits' && req.method === 'GET') return json((await data().get('photo-outfits', { type: 'json' })) ?? [])
     if (resource === 'settings') return await settings(req)
     if (resource === 'images') return await images(req, id)
     return json({ error: 'not-found' }, 404)

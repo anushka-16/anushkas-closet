@@ -97,7 +97,7 @@ export function stepSlot(o: Outfit, items: Item[], slot: Slot, dir: number): Out
 
 /* DRESS ME: a random piece in every reel that isn't locked. Accessories may land on "none". */
 export function shuffle(o: Outfit, items: Item[]): Outfit {
-  // Weighted pick: favourites and her favourite colours come up more often.
+  // Weighted pick: favourites and best-loved colours come up more often.
   const rand = (arr: Item[]) => {
     const total = arr.reduce((t, p) => t + weight(p), 0)
     let r = Math.random() * total

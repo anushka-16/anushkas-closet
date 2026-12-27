@@ -10,7 +10,7 @@ const TABS = [
 ]
 
 function isActive(pathname: string, to: string) {
-  if (to === '/') return pathname === '/' || pathname.startsWith('/category') || pathname.startsWith('/auto-dress')
+  if (to === '/') return pathname === '/' || pathname.startsWith('/category') || pathname.startsWith('/auto-dress') || pathname.startsWith('/pick')
   return pathname.startsWith(to)
 }
 

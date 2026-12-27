@@ -1,0 +1,19 @@
+/* PICK FOR ME: the outfit on a card that flies off with each yes or no */
+.pick-card {
+  height: min(46dvh, 420px);
+  background-color: var(--panel-alt);
+  border: 2px solid var(--chrome-dark);
+  border-radius: 9px;
+  padding: 14px;
+  display: flex;
+  animation: popin .3s;
+}
+.pick-card.leave-yes { animation: leave-yes .3s ease-in forwards; }
+.pick-card.leave-no { animation: leave-no .3s ease-in forwards; }
+@keyframes leave-yes { to { transform: translateX(60%) rotate(9deg); opacity: 0; } }
+@keyframes leave-no { to { transform: translateX(-60%) rotate(-9deg); opacity: 0; } }
+.pick-why { font-size: 24px; line-height: 1.15; text-align: center; color: var(--cherry); }
+.pick-list { text-align: center; }
+.pick-btn { flex: 1; height: 54px; font-size: 21px; }
+.pick-btn:disabled { opacity: .7; }
+.pick-foot { display: flex; justify-content: space-between; align-items: center; min-height: 20px; font-size: 13px; }

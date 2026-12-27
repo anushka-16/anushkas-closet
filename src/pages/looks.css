@@ -32,7 +32,7 @@
 .collage-main .c-tops { flex: 4; }
 .collage-main .c-bottoms { flex: 4; margin-top: -6%; }
 .collage-main .c-shoes { flex: 2; margin-top: -2%; }
-.collage-acc { display: flex; flex-direction: column; gap: 4px; width: 22%; }
+.collage-acc { display: flex; flex-direction: column; gap: 4px; width: 26%; flex: none; }
 .collage-acc img { width: 100%; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); }
 
 .cover-wall {

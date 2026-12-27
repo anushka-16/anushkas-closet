@@ -73,7 +73,7 @@ export function judge(pieces: Item[]): Verdict | null {
   return { match: reasons.length === 0, reasons }
 }
 
-/* DRESS ME leans towards favourites and the colours she loves: brown and pink (never magenta). */
+/* DRESS ME leans towards favourites and the best-loved colours: brown and pink (never magenta). */
 export function weight(p: Item) {
   let w = 1
   if (p.favourite) w *= 3

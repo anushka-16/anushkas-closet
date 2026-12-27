@@ -26,6 +26,16 @@ export interface Look {
   createdAt: string
 }
 
+/* A piece as remembered in an outfit that was liked or not. No id when it comes from an old photo. */
+export type Worn = Pick<Item, 'category' | 'subcategory' | 'colour' | 'pattern'> & { id?: string }
+
+export interface Example {
+  id: string
+  liked: boolean
+  pieces: Worn[]
+  createdAt: string
+}
+
 export interface BodyPoints {
   // Positions on my photo as fractions of its width and height (0 to 1).
   head: [number, number]

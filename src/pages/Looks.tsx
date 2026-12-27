@@ -11,7 +11,7 @@ import './looks.css'
 const STYLE_NAMES: Record<CoverStyle, string> = { mag: 'MAGAZINE', album: 'ALBUM', news: 'NEWSPAPER' }
 
 /* The outfit as a little collage: top over bottom, shoes underneath, accessories floating beside. */
-function Collage({ pieces }: { pieces: Item[] }) {
+export function Collage({ pieces }: { pieces: Item[] }) {
   const main = ['tops', 'bottoms', 'shoes'].map((c) => pieces.find((p) => p.category === c)).filter((x): x is Item => !!x)
   const acc = pieces.filter((p) => p.category === 'accessories')
   return (

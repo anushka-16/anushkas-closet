@@ -1,7 +1,7 @@
 // Talks to the Netlify function at /api. The session lives in an HttpOnly cookie, so the app
 // never sees or stores the passcode.
 
-import type { Item, Look, Settings } from './types'
+import type { Example, Item, Look, Settings } from './types'
 
 export class ApiError extends Error {
   constructor(public status: number, public code: string, public retryAt?: number) {
@@ -58,6 +58,12 @@ export const api = {
   addLook: (look: Omit<Look, 'id' | 'createdAt'>) => call<Look>('looks', send('POST', look)),
   updateLook: (id: string, patch: Partial<Look>) => call<Look>(`looks/${id}`, send('PUT', patch)),
   deleteLook: (id: string) => call<{ ok: true }>(`looks/${id}`, { method: 'DELETE' }),
+
+  // What PICK FOR ME learns from: yes and no votes, and outfits read from old photos.
+  votes: () => call<Example[]>('votes'),
+  addVote: (vote: Omit<Example, 'id' | 'createdAt'>) => call<Example>('votes', send('POST', vote)),
+  deleteVote: (id: string) => call<{ ok: true }>(`votes/${id}`, { method: 'DELETE' }),
+  photoOutfits: () => call<Example[]>('photo-outfits'),
 
   settings: () => call<Settings>('settings'),
   // null removes a setting (e.g. the photo).

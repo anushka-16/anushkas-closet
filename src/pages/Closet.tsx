@@ -231,7 +231,10 @@ export default function Closet() {
             <div className="verdict-box" aria-live="polite">
               {spinning ? <DressRecord size={64} /> : <Verdict verdict={verdict} />}
             </div>
-            <button className="bevel cherry poster dress-me" onClick={dressMe} disabled={spinning}>DRESS ME</button>
+            <div className="row">
+              <button className="bevel cherry poster dress-me" onClick={dressMe} disabled={spinning}>DRESS ME</button>
+              <Link to="/pick" className="bevel ink poster dress-me">PICK FOR ME</Link>
+            </div>
             <div className="row">
               <Link to="/auto-dress" className="bevel poster side-btn">AUTO DRESS</Link>
               <Link to="/looks/save" className="bevel poster side-btn">♥ SAVE LOOK</Link>

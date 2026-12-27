@@ -5,3 +5,6 @@ dist
 .env
 deno.lock
 *.tsbuildinfo
+
+# My own photos, only passing through on their way into the closet
+photo-inbox/

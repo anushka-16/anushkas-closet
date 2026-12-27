@@ -11,6 +11,7 @@ import ItemDetail from './pages/ItemDetail'
 import AddItem from './pages/AddItem'
 import { LookDetail, Looks, SaveLook } from './pages/Looks'
 import AutoDress from './pages/AutoDress'
+import PickForMe from './pages/PickForMe'
 import PhotoSetup from './pages/PhotoSetup'
 import { Settings } from './pages/Settings'
 import './pages/pages.css'
@@ -42,6 +43,7 @@ export default function App() {
         <Route path="looks/save" element={<SaveLook />} />
         <Route path="looks/:id" element={<LookDetail />} />
         <Route path="auto-dress" element={<AutoDress />} />
+        <Route path="pick" element={<PickForMe />} />
         <Route path="settings" element={<Settings />} />
         <Route path="settings/photo" element={<PhotoSetup />} />
         <Route path="*" element={<Navigate to="/" replace />} />
