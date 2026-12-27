@@ -145,6 +145,12 @@ async function settings(req: Request) {
   return json({ error: 'method' }, 405)
 }
 
+// Pictures loaded in bulk from the back end have no type saved with them, so read it from the file itself.
+function imageType(bytes: ArrayBuffer) {
+  const [a, b] = new Uint8Array(bytes)
+  return a === 0x52 && b === 0x49 ? 'image/webp' : a === 0xff && b === 0xd8 ? 'image/jpeg' : 'image/png'
+}
+
 async function images(req: Request, id?: string) {
   const store = data()
   if (!id && req.method === 'POST') {
@@ -161,7 +167,7 @@ async function images(req: Request, id?: string) {
     const hit = await store.getWithMetadata(`images/${id}`, { type: 'arrayBuffer' })
     if (!hit) return json({ error: 'not-found' }, 404)
     return new Response(hit.data, {
-      headers: { 'content-type': String(hit.metadata.type || 'image/png'), 'cache-control': 'private, max-age=31536000, immutable' },
+      headers: { 'content-type': String(hit.metadata.type || imageType(hit.data)), 'cache-control': 'private, max-age=31536000, immutable' },
     })
   }
   if (req.method === 'DELETE') {
