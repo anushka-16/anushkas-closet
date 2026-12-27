@@ -4,12 +4,14 @@ import { api, errorText } from '../api'
 import { place, withDefaults } from '../body'
 import { useItems } from '../data'
 import { useDevice } from '../device'
-import { ACC_KEYS, SLOTS, outfitIds, reconcile, reelPieces, shuffle, stepSlot, useOutfit, type Slot } from '../outfit'
+import { useDressMe } from '../dressme'
+import { ACC_KEYS, SLOTS, outfitIds, reconcile, reelPieces, stepSlot, useOutfit, type Slot } from '../outfit'
 import { judge } from '../rules'
 import type { Item, Settings } from '../types'
 import { BodyStage, Dressed } from '../ui/BodyStage'
+import { Loading } from '../ui/bits'
 import { Verdict } from '../ui/Verdict'
-import { GearIcon, Record as Vinyl } from '../ui/icons'
+import { DressRecord, GearIcon } from '../ui/icons'
 import './closet.css'
 import './autodress.css'
 
@@ -19,20 +21,20 @@ const LABEL: Record<Slot, string> = { tops: 'TOP', bottoms: 'BOTTOM', shoes: 'SH
 export default function AutoDress() {
   const device = useDevice()
   const navigate = useNavigate()
-  const { items } = useItems()
+  const { items, error: itemsError, reload } = useItems()
   const [outfit, setOutfit] = useOutfit()
   const [photo, setPhoto] = useState<Settings['photo'] | null>(null)
   const [error, setError] = useState('')
-  const [spinning, setSpinning] = useState(false)
   const [ready, setReady] = useState(false)
   const [active, setActive] = useState<Slot>('tops')
   const loads = useRef(0)
-  const spinTimer = useRef<number>()
   const swipe = useRef<{ x: number; y: number } | null>(null)
 
-  useEffect(() => {
-    api.settings().then((s) => setPhoto(s.photo ?? undefined)).catch((e) => setError(errorText(e)))
+  const loadPhoto = useCallback(() => {
+    setError('')
+    api.settings().then((s) => setPhoto(s.photo ?? undefined)).catch((e) => setError(errorText(e, 'load')))
   }, [])
+  useEffect(loadPhoto, [loadPhoto])
 
   useEffect(() => {
     if (!items) return
@@ -42,6 +44,7 @@ export default function AutoDress() {
   }, [items])
 
   const all = useMemo(() => items ?? [], [items])
+  const { rolling, spinning, dressMe } = useDressMe(all)
   const byId = useCallback((id: string | null) => (id ? all.find((it) => it.id === id) ?? null : null), [all])
 
   const placements = useMemo(() => {
@@ -65,20 +68,6 @@ export default function AutoDress() {
 
   const flip = useCallback((slot: Slot, dir: number) => setOutfit((o) => stepSlot(o, all, slot, dir)), [all, setOutfit])
 
-  const dressMe = useCallback(() => {
-    if (spinning || !all.length) return
-    setSpinning(true)
-    const flick = window.setInterval(() => setOutfit((o) => shuffle(o, all)), 140)
-    window.clearTimeout(spinTimer.current)
-    spinTimer.current = window.setTimeout(() => {
-      window.clearInterval(flick)
-      setOutfit((o) => shuffle(o, all))
-      setSpinning(false)
-    }, 1000)
-  }, [spinning, all, setOutfit])
-
-  useEffect(() => () => window.clearTimeout(spinTimer.current), [])
-
   // Mac keyboard, as on the Closet: ↑ ↓ choose top, bottom or shoes, ← → flip, Space dresses, S saves.
   useEffect(() => {
     if (device !== 'desktop') return
@@ -100,9 +89,12 @@ export default function AutoDress() {
 
   if (photo === undefined || (photo && !photo.points)) return <Navigate to="/settings/photo" replace />
 
+  if (!items || !photo) return <Loading error={error || (items ? '' : itemsError)} retry={() => { loadPhoto(); reload() }} />
+  if (items.length === 0) return <Navigate to="/" replace />
+
   // Swipe on the top half of my body to change the top, the lower half for bottoms, the feet for shoes.
   const slotAt = (yFrac: number): Slot => {
-    const p = withDefaults(photo!.points!)
+    const p = withDefaults(photo.points!)
     if (yFrac < p.waist[1]) return 'tops'
     return yFrac < p.feet[1] - (p.feet[1] - p.waist[1]) * 0.18 ? 'bottoms' : 'shoes'
   }
@@ -128,14 +120,13 @@ export default function AutoDress() {
 
           <div className="ad-centre">
             <div className="verdict-box" aria-live="polite">
-              {spinning ? <Vinyl size={44} /> : <Verdict verdict={verdict} />}
+              {spinning ? <DressRecord size={44} /> : <Verdict verdict={verdict} />}
             </div>
 
             <div className="ad-photo grain">
-              {error && <div className="px label" style={{ margin: 'auto' }}>{error}</div>}
               {photo?.points && (
-                <BodyStage image={photo.image} aspect={photo.aspect} onLoad={loaded} className={spinning ? 'spin' : ''}>
-                  <Dressed placements={placements} onPieceLoad={loaded} />
+                <BodyStage image={photo.image} aspect={photo.aspect} onLoad={loaded}>
+                  <Dressed placements={placements} rolling={rolling} onPieceLoad={loaded} />
                   <div
                     className="swipe-layer"
                     onPointerDown={(e) => { swipe.current = { x: e.clientX, y: e.clientY } }}
@@ -154,9 +145,9 @@ export default function AutoDress() {
                   />
                 </BodyStage>
               )}
-              {!ready && photo && (
+              {!ready && (
                 <div className="ad-loading">
-                  <Vinyl size={70} />
+                  <DressRecord size={70} />
                   <span className="script">Getting you dressed…</span>
                 </div>
               )}

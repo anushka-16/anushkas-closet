@@ -5,7 +5,7 @@ import { CATEGORIES, findCategory } from '../catalog'
 import { COLOURS, PATTERNS } from '../cutout'
 import { deleteItem, updateItem, useItems } from '../data'
 import type { Item, Look } from '../types'
-import { Toast, Window } from '../ui/bits'
+import { Loading, Toast, Window } from '../ui/bits'
 import './additem.css'
 import './item.css'
 
@@ -62,7 +62,7 @@ function EditPiece({ item, vibes, onDone }: { item: Item; vibes: string[]; onDon
 export default function ItemDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const { items } = useItems()
+  const { items, error: loadError, reload } = useItems()
   const [tab, setTab] = useState<'detail' | 'recipe'>('detail')
   const [editing, setEditing] = useState(false)
   const [confirming, setConfirming] = useState(false)
@@ -82,7 +82,7 @@ export default function ItemDetail() {
     api.looks().then(setLooks).catch(() => setLooks([]))
   }, [])
 
-  if (items === null) return <div className="page"><div className="px label">LOADING…</div></div>
+  if (items === null) return <div className="page"><Loading error={loadError} retry={reload} /></div>
   if (!item) {
     return (
       <div className="page">

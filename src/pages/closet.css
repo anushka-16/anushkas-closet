@@ -143,16 +143,8 @@
 }
 [data-theme='dark'] .empty-card { background: rgba(28, 5, 9, .92); }
 .empty-card .disp { font-size: 26px; font-weight: 700; }
-.corkboard {
-  position: relative;
-  width: 100%;
-  height: 170px;
-  border-radius: 8px;
-  background: #B8875A radial-gradient(rgba(0,0,0,.12) 1px, transparent 1.5px) 0 0 / 7px 7px;
-  border: 6px solid #6B4A33;
-  box-shadow: inset 0 2px 8px rgba(0,0,0,.35);
-}
-.corkboard .pin { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--cherry); box-shadow: 0 2px 4px rgba(0,0,0,.5); }
+.butterfly { width: min(260px, 80%); filter: drop-shadow(0 8px 10px rgba(0,0,0,.3)); }
+[data-theme='dark'] .butterfly { filter: drop-shadow(0 0 1px var(--chrome)) drop-shadow(0 0 1px var(--chrome-dark)); }
 
 /* iPhone: keep the verdict and DRESS ME in reach while the reels scroll */
 .closet-phone .closet-side {
@@ -223,3 +215,16 @@
 .closet-phone .burst { width: 78px; height: 78px; right: 2px; top: -36px; }
 .burst { width: 124px; height: 124px; right: -6px; top: -58px; }
 .closet-phone .burst { width: 104px; height: 104px; right: -6px; top: -50px; }
+
+/* Phase 8: a flipped reel turns over like a card; the neon flickers on, then MATCH! holds steady */
+.reel-piece img { animation: flip .24s ease-out; }
+.reel-frame.spin img { animation: flickin .11s linear infinite; }
+@keyframes flip { from { transform: perspective(400px) rotateX(-75deg); opacity: .2; } }
+.verdict.match { animation: ignite .9s; }
+@keyframes ignite { 0%, 12%, 22%, 40% { opacity: .15; } 8%, 18%, 30%, 55%, 100% { opacity: 1; } 47% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .burst { display: none; } }
+
+/* iPhone: thumb-sized reel buttons */
+.closet-phone .reel-head .ctl { width: 42px; height: 32px; font-size: 11px; }
+.closet-phone .lock { padding: 8px 4px 8px 8px; }
+.closet-phone .mini-tabs button { padding: 8px 0; font-size: 12px; }

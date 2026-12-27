@@ -14,7 +14,7 @@ function VibeTags() {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    api.settings().then((s) => setVibes(s.vibes)).catch((e) => setError(errorText(e)))
+    api.settings().then((s) => setVibes(s.vibes)).catch((e) => setError(errorText(e, 'load')))
   }, [])
 
   async function save(next: string[]) {
@@ -59,7 +59,7 @@ function VibeTags() {
                 onChange={(e) => setDraft(e.target.value)}
                 onBlur={() => rename(i)}
                 onKeyDown={(e) => e.key === 'Enter' && rename(i)}
-                style={{ width: 120 }}
+                style={{ width: 120, fontSize: 16 }}
               />
             ) : (
               <span key={v} className="chip px" style={{ display: 'inline-flex', gap: 8 }}>
@@ -90,6 +90,7 @@ export function Settings() {
   const [theme, setTheme] = useTheme()
   const { lockNow } = useSession()
   const navigate = useNavigate()
+  const [error, setError] = useState('')
   return (
     <div className="page">
       <Window title="SETTINGS">
@@ -102,10 +103,11 @@ export function Settings() {
         <Link to="/settings/photo" className="bevel px" style={{ height: 44, justifyContent: 'space-between', padding: '0 14px' }}>
           <span>MY PHOTO (FOR AUTO DRESS)</span><span>›</span>
         </Link>
-        <button className="bevel ink px" style={{ height: 44 }} onClick={() => lockNow().then(() => navigate('/unlock', { replace: true }))}>
+        <button className="bevel ink px" style={{ height: 44 }} onClick={() => lockNow().then(() => navigate('/unlock', { replace: true })).catch(() => setError("COULDN'T LOCK — CHECK YOUR CONNECTION"))}>
           LOCK CLOSET
         </button>
       </Window>
+      {error && <Toast text={error} onDone={() => setError('')} />}
     </div>
   )
 }

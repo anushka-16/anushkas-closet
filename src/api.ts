@@ -26,6 +26,7 @@ async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
     if (res.status === 401 && body?.error === 'locked') onLocked()
     throw new ApiError(res.status, body?.error ?? 'server', body?.retryAt)
   }
+  if (body === null) throw new ApiError(res.status, 'server') // a web page came back instead of data
   return body as T
 }
 
@@ -69,8 +70,9 @@ export const api = {
 }
 
 // Plain-language messages for the Errors states in the design.
-export function errorText(err: unknown) {
+export function errorText(err: unknown, doing: 'save' | 'load' = 'save') {
   const code = err instanceof ApiError ? err.code : 'server'
+  if (doing === 'load') return code === 'offline' ? "CAN'T REACH THE CLOSET — YOU'RE OFFLINE" : "COULDN'T SYNC — TRY AGAIN"
   if (code === 'offline') return "COULDN'T SAVE — YOU'RE OFFLINE"
   if (code === 'too-large') return 'PHOTO TOO LARGE'
   return "COULDN'T SYNC — TRY AGAIN"

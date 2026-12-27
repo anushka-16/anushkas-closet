@@ -59,3 +59,14 @@
 .cover-btn { display: block; width: 100%; cursor: pointer; }
 .cover-back { border: none; cursor: pointer; justify-content: flex-start; }
 .tracklist { text-align: left; font-size: 16px; line-height: 2; width: 100%; padding-left: 24px; margin: 8px 0; flex: 1; }
+
+/* Saving a look: outfit drops on the cover, red tape, then off to the Looks tab */
+.saved-moment { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(27, 17, 22, .55); animation: fade .2s, veil-out .3s 1.6s forwards; }
+.saved-fly { position: relative; width: min(260px, 64vw); animation: popin .3s, fly .55s 1.4s cubic-bezier(.6, 0, .9, .5) forwards; }
+.saved-fly .cover { overflow: visible; }
+.saved-fly .collage { animation: drop .45s .25s cubic-bezier(.3, 0, .5, 1.25) backwards; }
+.tape { position: absolute; top: -12px; left: 50%; width: 92px; height: 26px; margin-left: -46px; background: rgba(200, 16, 46, .88); transform: rotate(-4deg); box-shadow: 0 1px 3px rgba(0,0,0,.3); clip-path: polygon(0 0, 4% 25%, 0 50%, 4% 75%, 0 100%, 100% 100%, 96% 75%, 100% 50%, 96% 25%, 100% 0); animation: tape .18s .8s backwards; }
+@keyframes drop { from { transform: translateY(-70vh) rotate(-14deg); } }
+@keyframes tape { from { transform: rotate(-4deg) scale(1.8); opacity: 0; } }
+@keyframes fly { to { transform: translate(var(--tx), var(--ty)) scale(.06) rotate(10deg); opacity: .4; } }
+@keyframes veil-out { to { background: transparent; } }

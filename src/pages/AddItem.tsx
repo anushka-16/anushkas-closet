@@ -122,7 +122,11 @@ export default function AddItem() {
 
   async function useAsIs() {
     if (!current) return
-    showCut(await asIs(await prepare(current)))
+    try {
+      showCut(await asIs(await prepare(current)))
+    } catch {
+      setError("THAT PHOTO CAN'T BE OPENED — TRY A JPEG OR PNG")
+    }
   }
 
   function showCut(done: { blob: Blob; colour: string }) {

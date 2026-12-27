@@ -2,14 +2,14 @@ import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { findCategory } from '../catalog'
 import { useItems } from '../data'
-import { PageHeader, Toast } from '../ui/bits'
+import { Loading, PageHeader, Toast } from '../ui/bits'
 import { PieceCard } from '../ui/PieceCard'
 
 export default function Category() {
   const { cat } = useParams()
   const category = findCategory(cat)
   const [sub, setSub] = useState('all')
-  const { items, error, clearError } = useItems()
+  const { items, error, reload, clearError } = useItems()
   if (!category) return <Navigate to="/" replace />
 
   const mine = (items ?? []).filter((it) => it.category === category.key)
@@ -32,7 +32,7 @@ export default function Category() {
         )}
 
         {items === null ? (
-          <div className="px label">LOADING…</div>
+          <Loading error={error} retry={reload} />
         ) : shown.length === 0 ? (
           <div className="empty">
             <div className="disp">No {subLabel ?? category.label.toLowerCase()} yet.</div>
@@ -45,7 +45,7 @@ export default function Category() {
           </div>
         )}
       </div>
-      {error && <Toast text={error} onDone={clearError} />}
+      {error && items && <Toast text={error} onDone={clearError} />}
     </>
   )
 }

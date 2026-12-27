@@ -56,7 +56,7 @@ export function GearIcon({ color = 'var(--on-dark)' }: { color?: string }) {
 }
 
 /* The spinning record from the boot screen: translucent cherry red, pale label. */
-export function Record({ size = 120, spinning = true }: { size?: number; spinning?: boolean }) {
+export function Record({ size = 120, spinning = true, spinUp }: { size?: number; spinning?: boolean; spinUp?: boolean }) {
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
       <defs>
@@ -66,7 +66,7 @@ export function Record({ size = 120, spinning = true }: { size?: number; spinnin
           <stop offset="100%" stopColor="#8C0A20" />
         </radialGradient>
       </defs>
-      <g style={{ transformOrigin: '50px 50px', animation: spinning ? 'spin 1.6s linear infinite' : 'none' }}>
+      <g style={{ transformOrigin: '50px 50px', animation: !spinning ? 'none' : spinUp ? 'spin 1s cubic-bezier(.6,0,1,.6), spin .6s linear 1s infinite' : 'spin 1.6s linear infinite' }}>
         <circle cx="50" cy="50" r="46" fill="url(#rec)" opacity=".94" />
         {[40, 34, 28, 22].map((r) => (
           <circle key={r} cx="50" cy="50" r={r} fill="none" stroke="#5A0614" strokeWidth=".6" opacity=".35" />
@@ -75,6 +75,55 @@ export function Record({ size = 120, spinning = true }: { size?: number; spinnin
         <circle cx="50" cy="50" r="14" fill="#FBF3EC" />
         <circle cx="50" cy="50" r="2" fill="#1B1116" />
       </g>
+    </svg>
+  )
+}
+
+/* The record that spins while DRESS ME shuffles: pink with hearts in light mode, black with red in dark. */
+export function DressRecord({ size = 64 }: { size?: number }) {
+  const heart = 'M0 3.4 C-5 -.4 -3.4 -4.4 0 -1.8 C3.4 -4.4 5 -.4 0 3.4 Z'
+  return (
+    <svg className="dress-record" width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
+      <g className="spin-disc">
+        <circle className="disc" cx="50" cy="50" r="46" />
+        {[41, 24, 19].map((r) => <circle key={r} className="groove" cx="50" cy="50" r={r} />)}
+        {Array.from({ length: 8 }, (_, i) => (
+          <path key={i} className="heart" d={heart} transform={`rotate(${i * 45} 50 50) translate(50 17) scale(1.25)`} />
+        ))}
+        <circle className="label-disc" cx="50" cy="50" r="13" />
+        <circle cx="50" cy="50" r="2.2" fill="#1B1116" />
+      </g>
+    </svg>
+  )
+}
+
+/* The empty closet's corkboard: a bare butterfly in dark burgundy felt, after the butterfly-collage pin. */
+export function Butterfly() {
+  const wing = 'M3 88 C18 48 48 14 84 8 C100 5 108 16 105 32 C109 42 105 52 98 57 C99 68 93 76 85 79 C83 89 76 95 66 97 C60 100 56 101 52 102 C64 106 72 113 72 122 C78 129 77 138 70 143 C71 152 65 159 57 160 C55 169 47 174 39 172 C31 180 22 176 19 166 C11 150 5 130 3 108 Z'
+  const pins: [number, number][] = [[-72, 34], [-34, 74], [-42, 138], [66, 30], [40, 80], [48, 132]]
+  return (
+    <svg className="butterfly" viewBox="-114 0 228 186" aria-hidden="true">
+      <defs>
+        <filter id="felt" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" />
+          <feColorMatrix values="0 0 0 0 1  0 0 0 0 .8  0 0 0 0 .8  0 0 0 .5 -.12" />
+          <feComposite in2="SourceGraphic" operator="in" />
+        </filter>
+      </defs>
+      {[1, -1].map((side) => (
+        <g key={side} transform={`scale(${side} 1)`}>
+          <path d={wing} fill="#43161F" stroke="#260A10" strokeWidth="2.5" strokeLinejoin="round" />
+          <path d={wing} fill="#fff" filter="url(#felt)" opacity=".35" />
+        </g>
+      ))}
+      <rect x="-3.5" y="80" width="7" height="42" rx="3.5" fill="#1B070B" />
+      {pins.map(([x, y], i) => (
+        <g key={i}>
+          <circle cx={x + 0.8} cy={y + 1.6} r="4" fill="rgba(0,0,0,.45)" />
+          <circle cx={x} cy={y} r="4" fill="#C8102E" />
+          <circle cx={x - 1.2} cy={y - 1.3} r="1.2" fill="#fff" opacity=".6" />
+        </g>
+      ))}
     </svg>
   )
 }

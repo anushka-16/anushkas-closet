@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { api } from '../api'
 import type { Placement } from '../body'
+import type { Reel } from '../dressme'
 
 /* My photo fitted inside its column at the right proportions. Anything inside is laid out
    in percentages of the photo, so body points and pieces line up at every screen size. */
@@ -43,12 +44,12 @@ export function BodyStage({ image, aspect, children, onLoad, className = '' }: {
 const pct = (v: number) => `${v * 100}%`
 
 /* One cut-out on the body, fitted inside its box. Earrings show one of the pair on each ear. */
-function Worn({ p, onLoad }: { p: Placement; onLoad?: () => void }) {
+function Worn({ p, rolling, onLoad }: { p: Placement; rolling: boolean; onLoad?: () => void }) {
   const [wide, setWide] = useState(false)
   const halfOfPair = p.half && wide
   return (
     <div
-      className={`worn worn-${p.anchor} ${halfOfPair ? `half half-${p.half}` : ''}`}
+      className={`worn worn-${p.anchor} ${halfOfPair ? `half half-${p.half}` : ''} ${rolling ? 'rolling' : ''}`}
       style={{ left: pct(p.x), top: pct(p.y), width: pct(p.w), height: pct(p.h), zIndex: p.z }}
     >
       <img
@@ -66,10 +67,11 @@ function Worn({ p, onLoad }: { p: Placement; onLoad?: () => void }) {
   )
 }
 
-export function Dressed({ placements, onPieceLoad }: { placements: Placement[]; onPieceLoad?: () => void }) {
+export function Dressed({ placements, rolling, onPieceLoad }: { placements: Placement[]; rolling: Reel[]; onPieceLoad?: () => void }) {
+  const reelOf = (p: Placement): Reel => (p.item.category === 'accessories' ? 'accessories' : p.item.category)
   return (
     <>
-      {placements.map((p) => <Worn key={`${p.key}-${p.item.id}`} p={p} onLoad={onPieceLoad} />)}
+      {placements.map((p) => <Worn key={`${p.key}-${p.item.id}`} p={p} rolling={rolling.includes(reelOf(p))} onLoad={onPieceLoad} />)}
     </>
   )
 }

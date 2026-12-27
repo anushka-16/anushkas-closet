@@ -69,11 +69,10 @@ button { font: inherit; color: inherit; }
   background-size: 675px 1200px;
   background-position: center top;
 }
-:root[data-theme='dark'] .kiss-paper {
-  background-image: linear-gradient(rgba(28, 5, 9, .6), rgba(28, 5, 9, .6)), var(--kiss);
-}
-:root[data-theme='dark'] .kiss-wall {
-  background-image: linear-gradient(rgba(28, 5, 9, .6), rgba(28, 5, 9, .6)), var(--kiss);
+:root[data-theme='dark'] :is(.kiss-paper, .kiss-wall) {
+  /* Multiplied, so the cream paper turns burgundy and the lips go darker still. */
+  background-color: var(--kiss-tint);
+  background-blend-mode: multiply;
 }
 .gingham {
   background-color: var(--kiss-bg);
@@ -127,7 +126,28 @@ button { font: inherit; color: inherit; }
 @keyframes flicker { 0%,100%{opacity:1} 4%{opacity:.45} 8%{opacity:1} 42%{opacity:1} 45%{opacity:.5} 47%{opacity:1} }
 @keyframes popin { 0%{transform:scale(.6);opacity:0} 70%{transform:scale(1.1);opacity:1} 100%{transform:scale(1)} }
 
+@keyframes fade { from { opacity: 0; } }
+/* Reduce motion: big moments become a short fade, loops stop. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reel-piece img, .worn img, .verdict-wrap, .toast, .saved, .fav.on { animation: fade .25s !important; }
 }
 :root[data-theme='dark'] .sticky { background: #F7C9D4; border-color: #E6A9B8; color: #3A1A22; }
+
+:focus-visible { outline: 3px solid var(--cherry); outline-offset: 2px; }
+
+/* DRESS ME record */
+.dress-record .spin-disc { transform-origin: 50px 50px; animation: spin .9s linear infinite; }
+.dress-record .disc { fill: #F3A3B8; stroke: #E07F9A; }
+.dress-record .groove { fill: none; stroke: #C9607D; stroke-width: .7; opacity: .5; }
+.dress-record .heart { fill: #C8102E; }
+.dress-record .label-disc { fill: #FBF3EC; }
+[data-theme='dark'] .dress-record .disc { fill: #0B0608; stroke: #5A1622; stroke-width: 1.5; }
+[data-theme='dark'] .dress-record .groove { stroke: #E23B52; opacity: .6; }
+[data-theme='dark'] .dress-record .heart { display: none; }
+[data-theme='dark'] .dress-record .label-disc { fill: #C8102E; }
+
+/* Yellow touches turn blush in dark mode */
+.burst-star { fill: #FFD83D; }
+.daisy-eye { fill: #E8B923; }
+[data-theme='dark'] .burst-star, [data-theme='dark'] .daisy-eye { fill: #F7C9D4; }

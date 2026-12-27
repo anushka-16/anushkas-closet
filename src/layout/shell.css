@@ -3,7 +3,9 @@
   height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
+  /* The iPhone's clock and battery are white, so the strip behind them stays dark. */
+  padding-top: env(safe-area-inset-top);
+  background: var(--title-bg);
 }
 .app-tablet-landscape { flex-direction: row; }
 .app-main {
@@ -11,7 +13,7 @@
   min-height: 0;
   min-width: 0;
   overflow-y: auto;
-  padding-top: env(safe-area-inset-top);
+  background: var(--bg);
 }
 
 .tabbar {

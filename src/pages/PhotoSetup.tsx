@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { api, errorText } from '../api'
 import { POINTS, guessPoints, withDefaults, type PointKey } from '../body'
 import { asIs, finish, prepare, removeBackground } from '../cutout'
 import type { BodyPoints, Settings } from '../types'
 import { BodyStage } from '../ui/BodyStage'
-import { Toast, Window } from '../ui/bits'
+import { Loading, Toast, Window } from '../ui/bits'
 import { Record as Vinyl } from '../ui/icons'
 import './autodress.css'
 import './item.css'
@@ -91,18 +91,21 @@ export default function PhotoSetup() {
   const [progress, setProgress] = useState({ label: '', f: 0 })
   const [confirmRemove, setConfirmRemove] = useState(false)
   const [error, setError] = useState('')
+  const [loadError, setLoadError] = useState('')
   const input = useRef<HTMLInputElement>(null)
   const runId = useRef(0)
 
-  useEffect(() => {
+  const load = useCallback(() => {
+    setLoadError('')
     api.settings()
       .then((s) => {
         setSaved(s.photo)
         setStep(s.photo ? (s.photo.points ? 'have' : 'mark') : 'intro')
         if (s.photo) setPoints(s.photo.points ? withDefaults(s.photo.points) : null)
       })
-      .catch((e) => { setError(errorText(e)); setStep('intro') })
+      .catch((e) => setLoadError(errorText(e, 'load')))
   }, [])
+  useEffect(load, [load])
 
   // A saved photo without points yet: guess them from the stored cut-out.
   useEffect(() => {
@@ -200,7 +203,7 @@ export default function PhotoSetup() {
     <div className="page">
       {fileInput}
       <Window title="MY PHOTO" wide={step === 'mark'}>
-        {step === 'loading' && <div className="px label">LOADING…</div>}
+        {step === 'loading' && <Loading error={loadError} retry={load} />}
 
         {step === 'intro' && (
           <>

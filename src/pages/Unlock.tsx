@@ -44,14 +44,26 @@ export default function Unlock() {
       .finally(() => setBusy(false))
   }, [digits, pinLength, busy, navigate, setUnlocked])
 
-  if (state?.ok) return <Navigate to="/" replace />
-
   function press(d: string) {
     setMessage('')
     setDigits((prev) => (prev + d).slice(0, pinLength))
   }
 
   const notReady = state && !state.ready
+
+  // Typing works too on the Mac or an iPad keyboard.
+  useEffect(() => {
+    if (failed || notReady || busy) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return
+      if (/^[0-9]$/.test(e.key)) press(e.key)
+      else if (e.key === 'Backspace') setDigits((prev) => prev.slice(0, -1))
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
+
+  if (state?.ok) return <Navigate to="/" replace />
 
   return (
     <div className="unlock kiss-paper">

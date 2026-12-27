@@ -31,10 +31,6 @@
 }
 .page-header .right { margin-left: auto; font-size: 16px; color: #E7B9C2; }
 
-/* Sticky note */
-.soon { padding: 12px 16px; font-size: 19px; line-height: 1.25; max-width: 420px; }
-.soon strong { font-weight: 700; color: var(--cherry-deep); }
-
 /* Mini window */
 .mini-window {
   border-radius: 12px;
@@ -122,7 +118,9 @@
   font-size: 15px;
   box-shadow: 0 4px 12px rgba(0,0,0,.35);
   z-index: 50;
-  white-space: nowrap;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  text-align: center;
   animation: toastin .3s;
 }
 @keyframes toastin { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
@@ -141,10 +139,29 @@
 /* Desktop wire-grid wall with flowers */
 .wire-wall { position: relative; padding-bottom: 96px; }
 .wire { position: relative; }
-.flowers { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.flowers { position: absolute; inset: 0; pointer-events: none; }
+.wire .grid { position: relative; z-index: 1; } /* flowers tuck in behind the Polaroids */
 .flowers span { position: absolute; display: block; filter: drop-shadow(0 2px 2px rgba(0,0,0,.15)); }
 .dried-row { position: absolute; left: 0; right: 0; bottom: 0; height: 100px; pointer-events: none; }
 .dried { position: absolute; top: 0; display: flex; flex-direction: column; align-items: center; transform-origin: top center; animation: sway 4s ease-in-out infinite; }
 .dried .thread { width: 1px; background: #A9A092; }
 @keyframes sway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 .fav-dot { color: var(--cherry); }
+
+/* Couldn't load, and the crash card */
+.load-error { font-size: 17px; color: var(--ink); }
+.crash-card {
+  background: var(--bg);
+  border: 3px solid var(--chrome-dark);
+  border-radius: var(--r-window);
+  box-shadow: var(--shadow-window);
+  padding: 30px 26px;
+  margin: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.crash-card .disp { font-size: 30px; font-weight: 700; }
+.crash-card .bevel { padding: 12px 26px; font-size: 16px; }

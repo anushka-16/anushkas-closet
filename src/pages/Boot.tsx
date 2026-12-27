@@ -43,7 +43,7 @@ export default function Boot() {
     <button className="boot kiss-paper" onClick={() => navigate('/', { replace: true })} aria-label="Skip">
       <div className="boot-card">
         <div className="disp boot-masthead">Anushka's<br />Closet</div>
-        <Record size={132} />
+        <Record size={132} spinUp />
         <div className="boot-bar" aria-hidden="true">
           {Array.from({ length: blocks }, (_, i) => (
             <span key={i} className={i < filled ? 'on' : ''} />

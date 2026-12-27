@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { Record } from './icons'
 
 /* Dark newsprint header with a huge Bodoni title, used on category and list pages. */
 export function PageHeader({ title, back, right }: { title: string; back?: string; right?: ReactNode }) {
@@ -25,11 +26,21 @@ export function Window({ title, children, wide }: { title: string; children: Rea
   )
 }
 
-/* Sticky note saying which build phase fills this page in. */
-export function Soon({ phase, children }: { phase: number; children: ReactNode }) {
+/* What a page shows until its pieces arrive, or if they can't. */
+export function Loading({ error, retry }: { error?: string; retry?: () => void }) {
   return (
-    <div className="sticky soon">
-      <strong>coming in phase {phase}:</strong> {children}
+    <div className="empty" role="status">
+      {error ? (
+        <>
+          <div className="px load-error">{error}</div>
+          {retry && <button className="bevel cherry px" style={{ padding: '12px 22px', fontSize: 16 }} onClick={retry}>TRY AGAIN</button>}
+        </>
+      ) : (
+        <>
+          <Record size={64} />
+          <div className="px label">LOADING…</div>
+        </>
+      )}
     </div>
   )
 }

@@ -1,17 +1,18 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { api } from '../api'
 import { ACCESSORY_TABS } from '../catalog'
 import { useItems } from '../data'
 import { useDevice } from '../device'
-import { ACC_KEYS, outfitIds, reconcile, reelPieces, shuffle, stepSlot, useOutfit, wear, type AccKey, type Outfit, type Slot } from '../outfit'
+import { useDressMe, type Reel as ReelKey } from '../dressme'
+import { ACC_KEYS, outfitIds, reconcile, reelPieces, stepSlot, useOutfit, wear, type AccKey, type Outfit, type Slot } from '../outfit'
 import { judge } from '../rules'
 import type { Item } from '../types'
+import { Loading, Toast } from '../ui/bits'
 import { Verdict } from '../ui/Verdict'
-import { Cherry, GearIcon, Record as Vinyl } from '../ui/icons'
+import { Butterfly, Cherry, DressRecord, GearIcon } from '../ui/icons'
 import './closet.css'
 
-type ReelKey = Slot | 'accessories'
 const ORDER: ReelKey[] = ['tops', 'bottoms', 'shoes', 'accessories']
 const pad = (n: number) => String(n).padStart(2, '0')
 
@@ -33,14 +34,15 @@ function Reel(props: {
 }) {
   const { label, piece, index, total, locked, active, spinning, emptyText, noneAllowed } = props
   const lower = label.toLowerCase()
+  const stuck = total < (noneAllowed ? 1 : 2) // nothing to flip to
   return (
     <div className={`reel ${active ? 'active' : ''}`} onPointerDown={props.onFocus}>
       <div className="reel-head">
         <span className="px reel-label">{label}</span>
         <div className="reel-controls">
-          <button className="bevel ctl" onClick={() => props.onStep(-1)} disabled={total === 0} aria-label={`Previous ${lower}`}>◀◀</button>
+          <button className="bevel ctl" onClick={() => props.onStep(-1)} disabled={stuck} aria-label={`Previous ${lower}`}>◀◀</button>
           <span className="px counter">{total === 0 ? '—/00' : index < 0 ? `—/${pad(total)}` : `${pad(index + 1)}/${pad(total)}`}</span>
-          <button className="bevel ctl" onClick={() => props.onStep(1)} disabled={total === 0} aria-label={`Next ${lower}`}>▶▶</button>
+          <button className="bevel ctl" onClick={() => props.onStep(1)} disabled={stuck} aria-label={`Next ${lower}`}>▶▶</button>
           <button className={`lock ${locked ? 'on' : ''}`} onClick={props.onLock} aria-pressed={locked} aria-label={locked ? `Unlock ${lower}` : `Lock ${lower}`}>
             <Cherry size={18} color={locked ? 'var(--cherry)' : 'var(--ink-dim)'} />
           </button>
@@ -50,7 +52,7 @@ function Reel(props: {
       <div className={`reel-frame ${spinning && !locked ? 'spin' : ''}`}>
         {piece ? (
           <Link to={`/item/${piece.id}`} className="reel-piece" aria-label={piece.name}>
-            <img src={api.imageUrl(piece.image)} alt="" />
+            <img key={piece.id} src={api.imageUrl(piece.image)} alt="" />
           </Link>
         ) : total === 0 ? (
           <Link to="/add" className="script reel-empty">{emptyText}</Link>
@@ -69,11 +71,7 @@ function EmptyCloset() {
     <div className="empty-closet kiss-paper">
       <div className="empty-card">
         <div className="disp">Your closet is giving… nothing.</div>
-        <div className="corkboard" aria-hidden="true">
-          <span className="pin" style={{ left: '22%', top: '24%' }} />
-          <span className="pin" style={{ left: '70%', top: '30%' }} />
-          <span className="pin" style={{ left: '46%', top: '72%' }} />
-        </div>
+        <Butterfly />
         <div className="sticky" style={{ padding: '10px 16px', fontSize: 22, textAlign: 'center' }}>add your first piece<br />and watch it pin itself up</div>
         <Link to="/add" className="bevel cherry px" style={{ padding: '14px 26px', fontSize: 17 }}>+ ADD YOUR FIRST PIECE</Link>
       </div>
@@ -85,12 +83,10 @@ export default function Closet() {
   const device = useDevice()
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
-  const { items } = useItems()
+  const { items, error, reload, clearError } = useItems()
   const [outfit, setOutfit] = useOutfit()
   const [accTab, setAccTab] = useState<AccKey>('bangles')
   const [active, setActive] = useState<ReelKey>('tops')
-  const [spinning, setSpinning] = useState(false)
-  const spinTimer = useRef<number>()
 
   // Keep the outfit in step with what's stored, and honour "dress me with this".
   useEffect(() => {
@@ -107,7 +103,8 @@ export default function Closet() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items, params])
 
-  const all = items ?? []
+  const all = useMemo(() => items ?? [], [items])
+  const { rolling, spinning, dressMe } = useDressMe(all)
   const byId = (id: string | null) => (id ? all.find((it) => it.id === id) ?? null : null)
 
   const step = useCallback((key: ReelKey, dir: number) => {
@@ -125,21 +122,6 @@ export default function Closet() {
   }, [all, accTab, setOutfit])
 
   const toggleLock = (key: Slot | AccKey) => setOutfit((o) => ({ ...o, locked: { ...o.locked, [key]: !o.locked[key] } }))
-
-  const dressMe = useCallback(() => {
-    if (spinning || !all.length) return
-    setSpinning(true)
-    // Flick through pieces like a slot of records, then land.
-    const flick = window.setInterval(() => setOutfit((o) => shuffle(o, all)), 110)
-    window.clearTimeout(spinTimer.current)
-    spinTimer.current = window.setTimeout(() => {
-      window.clearInterval(flick)
-      setOutfit((o) => shuffle(o, all))
-      setSpinning(false)
-    }, 1000)
-  }, [spinning, all, setOutfit])
-
-  useEffect(() => () => window.clearTimeout(spinTimer.current), [])
 
   // Mac keyboard: arrows flip the active reel, up/down change reel, Space runs Dress me, S saves the look.
   useEffect(() => {
@@ -160,7 +142,8 @@ export default function Closet() {
     return () => window.removeEventListener('keydown', onKey)
   }, [device, active, step, dressMe, navigate])
 
-  if (items && items.length === 0) return <EmptyCloset />
+  if (!items) return <Loading error={error} retry={reload} />
+  if (items.length === 0) return <EmptyCloset />
 
   const slotReel = (slot: Slot, label: string, emptyText: string, children?: ReactNode) => {
     const pool = reelPieces(all, slot, outfit.bottomsFilter)
@@ -173,7 +156,7 @@ export default function Closet() {
         total={pool.length}
         locked={!!outfit.locked[slot]}
         active={active === slot && device === 'desktop'}
-        spinning={spinning}
+        spinning={rolling.includes(slot)}
         emptyText={emptyText}
         onStep={(d) => step(slot, d)}
         onLock={() => toggleLock(slot)}
@@ -220,7 +203,7 @@ export default function Closet() {
               total={accPool.length}
               locked={!!outfit.locked[accTab]}
               active={active === 'accessories' && device === 'desktop'}
-              spinning={spinning}
+              spinning={rolling.includes('accessories')}
               emptyText={`+ add ${ACCESSORY_TABS.find((t) => t.key === accTab)?.label.toLowerCase()}`}
               noneAllowed
               onStep={(d) => step('accessories', d)}
@@ -246,7 +229,7 @@ export default function Closet() {
 
           <aside className="closet-side">
             <div className="verdict-box" aria-live="polite">
-              {spinning ? <Vinyl size={64} /> : <Verdict verdict={verdict} />}
+              {spinning ? <DressRecord size={64} /> : <Verdict verdict={verdict} />}
             </div>
             <button className="bevel cherry poster dress-me" onClick={dressMe} disabled={spinning}>DRESS ME</button>
             <div className="row">
@@ -264,6 +247,7 @@ export default function Closet() {
           <Link to="/category/accessories" className="px">ACC.</Link>
         </div>
       </div>
+      {error && <Toast text={error} onDone={clearError} />}
     </div>
   )
 }

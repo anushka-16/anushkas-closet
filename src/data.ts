@@ -1,6 +1,6 @@
 // One shared copy of the closet's pieces, so moving between pages doesn't refetch every time.
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { api, errorText } from './api'
 import type { Item } from './types'
 
@@ -31,12 +31,17 @@ if (typeof document !== 'undefined') {
 export function useItems() {
   const [items, setItems] = useState<Item[] | null>(cache)
   const [error, setError] = useState('')
+  // items stays null if they never arrived, so "offline" is never mistaken for "empty closet".
+  const reload = useCallback(() => {
+    setError('')
+    loadItems(true).catch((e) => setError(errorText(e, 'load')))
+  }, [])
   useEffect(() => {
     listeners.add(setItems)
-    loadItems(true).catch((e) => { setError(errorText(e)); if (!cache) setItems([]) })
+    reload()
     return () => { listeners.delete(setItems) }
-  }, [])
-  return { items, error, clearError: () => setError('') }
+  }, [reload])
+  return { items, error, reload, clearError: () => setError('') }
 }
 
 export async function updateItem(id: string, patch: Partial<Item>) {

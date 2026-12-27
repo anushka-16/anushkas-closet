@@ -32,7 +32,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   const setUnlocked = useCallback(() => setState((s) => (s ? { ...s, ok: true } : s)), [])
   const lockNow = useCallback(async () => {
-    await api.lock().catch(() => {})
+    await api.lock() // if this fails the closet is still unlocked, so let the caller say so
     setState((s) => (s ? { ...s, ok: false } : s))
   }, [])
 

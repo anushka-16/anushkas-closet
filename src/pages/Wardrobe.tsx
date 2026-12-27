@@ -4,13 +4,13 @@ import { CATEGORIES, findCategory } from '../catalog'
 import { COLOURS } from '../cutout'
 import { useItems } from '../data'
 import { useDevice } from '../device'
-import { PageHeader, Toast } from '../ui/bits'
+import { Loading, PageHeader, Toast } from '../ui/bits'
 import { HangingDried, WireFlowers } from '../ui/flowers'
 import { PieceCard } from '../ui/PieceCard'
 
 export default function Wardrobe() {
   const device = useDevice()
-  const { items, error, clearError } = useItems()
+  const { items, error, reload, clearError } = useItems()
   const [filter, setFilter] = useState('all')
   const [sub, setSub] = useState('all')
   const [colour, setColour] = useState<string | null>(null)
@@ -65,7 +65,7 @@ export default function Wardrobe() {
         )}
 
         {items === null ? (
-          <div className="px label">LOADING…</div>
+          <Loading error={error} retry={reload} />
         ) : items.length === 0 ? (
           <div className="empty">
             <div className="disp">Your wardrobe is empty.</div>
@@ -86,7 +86,7 @@ export default function Wardrobe() {
           grid
         )}
       </div>
-      {error && <Toast text={error} onDone={clearError} />}
+      {error && items && <Toast text={error} onDone={clearError} />}
     </>
   )
 }

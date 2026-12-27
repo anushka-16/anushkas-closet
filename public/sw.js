@@ -1,5 +1,6 @@
-// Keeps the app shell available offline. Your closet data is always fetched fresh.
-const CACHE = 'closet-shell-v1'
+// Keeps the app shell available offline. Pieces, looks and photos (/api) are never kept here,
+// so nothing private is left behind once the closet is locked.
+const CACHE = 'closet-shell-v2'
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['/', '/manifest.webmanifest', '/textures/kiss-print.jpg'])))
@@ -13,15 +14,20 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url)
-  if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/.netlify/')) return
+  if (e.request.method !== 'GET' || url.origin !== location.origin) return
+  if (url.pathname.startsWith('/.netlify/') || url.pathname.startsWith('/api/')) return
+  // Every page is the same shell, so they share one copy.
+  const page = e.request.mode === 'navigate'
   // Network first, cache as fallback
   e.respondWith(
     fetch(e.request)
       .then((res) => {
-        const copy = res.clone()
-        caches.open(CACHE).then((c) => c.put(e.request, copy))
+        if (res.ok) {
+          const copy = res.clone()
+          e.waitUntil(caches.open(CACHE).then((c) => c.put(page ? '/' : e.request, copy)))
+        }
         return res
       })
-      .catch(() => caches.match(e.request).then((r) => r || caches.match('/'))),
+      .catch(() => caches.match(page ? '/' : e.request).then((r) => r || Response.error())),
   )
 })

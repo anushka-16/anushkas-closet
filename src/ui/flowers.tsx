@@ -22,7 +22,7 @@ function Daisy({ size = 34 }: { size?: number }) {
       {Array.from({ length: 14 }, (_, i) => (
         <ellipse key={i} cx="0" cy="-10" rx="2.8" ry="8" fill="#FFFFFF" stroke="#E8DED4" strokeWidth=".5" transform={`rotate(${i * (360 / 14)})`} />
       ))}
-      <circle r="5" fill="#E8B923" />
+      <circle r="5" className="daisy-eye" />
     </svg>
   )
 }

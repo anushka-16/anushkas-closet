@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
-import { api, errorText } from '../api'
+import { useCallback, useEffect, useState, type CSSProperties } from 'react'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { ApiError, api, errorText } from '../api'
 import { useItems } from '../data'
+import { reducedMotion } from '../motion'
 import { outfitIds, setOutfit, useOutfit, wear } from '../outfit'
 import type { CoverStyle, Item, Look } from '../types'
-import { PageHeader, Toast, Window } from '../ui/bits'
+import { Loading, PageHeader, Toast, Window } from '../ui/bits'
 import './looks.css'
 
 const STYLE_NAMES: Record<CoverStyle, string> = { mag: 'MAGAZINE', album: 'ALBUM', news: 'NEWSPAPER' }
@@ -61,17 +62,23 @@ function piecesOf(ids: string[], items: Item[]) {
 }
 
 export function Looks() {
-  const { items } = useItems()
+  const navigate = useNavigate()
+  const justSaved = (useLocation().state as { saved?: boolean } | null)?.saved
+  const { items, error: itemsError, reload } = useItems()
   const [looks, setLooks] = useState<Look[] | null>(null)
   const [error, setError] = useState('')
-  useEffect(() => { api.looks().then(setLooks).catch((e) => { setLooks([]); setError(errorText(e)) }) }, [])
+  const load = useCallback(() => {
+    setError('')
+    api.looks().then(setLooks).catch((e) => setError(errorText(e, 'load')))
+  }, [])
+  useEffect(load, [load])
 
   return (
     <>
       <PageHeader title="Looks" right={looks ? `${looks.length} SAVED` : ''} />
       <div className="page">
         {looks === null || items === null ? (
-          <div className="px label">LOADING…</div>
+          <Loading error={error || (items ? '' : itemsError)} retry={() => { load(); reload() }} />
         ) : looks.length === 0 ? (
           <div className="empty">
             <div className="disp">No looks saved yet.</div>
@@ -88,26 +95,52 @@ export function Looks() {
           </div>
         )}
       </div>
-      {error && <Toast text={error} onDone={() => setError('')} />}
+      {justSaved && <Toast text="♥ SAVED TO LOOKS" onDone={() => navigate('/looks', { replace: true, state: null })} />}
     </>
+  )
+}
+
+/* The outfit drops onto its cover, gets a strip of red tape, then flies to the Looks tab. */
+function SavedMoment({ look, pieces, onDone }: { look: Look; pieces: Item[]; onDone: () => void }) {
+  const [to] = useState(() => {
+    const tab = document.querySelector('nav a[href="/looks"]')?.getBoundingClientRect()
+    if (!tab) return { x: 0, y: 0 }
+    return { x: tab.left + tab.width / 2 - innerWidth / 2, y: tab.top + tab.height / 2 - innerHeight / 2 }
+  })
+  useEffect(() => {
+    const t = window.setTimeout(onDone, 2000)
+    return () => window.clearTimeout(t)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  return (
+    <div className="saved-moment" aria-hidden="true">
+      <div className="saved-fly" style={{ '--tx': `${to.x}px`, '--ty': `${to.y}px` } as CSSProperties}>
+        <CoverCard style={look.cover} title={look.title} pieces={pieces} date={look.createdAt} />
+        <i className="tape" />
+      </div>
+    </div>
   )
 }
 
 export function SaveLook() {
   const navigate = useNavigate()
-  const { items } = useItems()
+  const { items, error: itemsError, reload } = useItems()
   const [outfit] = useOutfit()
+  const [saved, setSaved] = useState<Look | null>(null)
   const [style, setStyle] = useState<CoverStyle>('mag')
   const [title, setTitle] = useState('')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const pieces = piecesOf(outfitIds(outfit), items ?? [])
 
+  const toLooks = () => navigate('/looks', { replace: true, state: { saved: true } })
+
   async function save() {
     setSaving(true)
     try {
       const look = await api.addLook({ title: title.trim() || 'Untitled look', cover: style, itemIds: pieces.map((p) => p.id) })
-      navigate(`/looks/${look.id}`, { replace: true })
+      if (reducedMotion()) toLooks()
+      else setSaved(look)
     } catch (e) {
       setError(errorText(e))
       setSaving(false)
@@ -117,7 +150,9 @@ export function SaveLook() {
   return (
     <div className="page">
       <Window title="SAVE LOOK">
-        {items !== null && pieces.length === 0 ? (
+        {items === null ? (
+          <Loading error={itemsError} retry={reload} />
+        ) : pieces.length === 0 ? (
           <div className="empty">
             <div className="disp">Nothing on yet.</div>
             <Link to="/" className="bevel cherry px" style={{ padding: '12px 22px', fontSize: 16 }}>GO DRESS UP</Link>
@@ -139,6 +174,7 @@ export function SaveLook() {
           </>
         )}
       </Window>
+      {saved && <SavedMoment look={saved} pieces={pieces} onDone={toLooks} />}
       {error && <Toast text={error} onDone={() => setError('')} />}
     </div>
   )
@@ -147,19 +183,27 @@ export function SaveLook() {
 export function LookDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const { items } = useItems()
+  const { items, error: itemsError, reload } = useItems()
   const [look, setLook] = useState<Look | null | undefined>(undefined)
   const [style, setStyle] = useState<CoverStyle>('mag')
   const [flipped, setFlipped] = useState(false)
   const [confirming, setConfirming] = useState(false)
   const [error, setError] = useState('')
 
-  useEffect(() => {
+  const [loadError, setLoadError] = useState('')
+  const load = useCallback(() => {
     if (!id) return
-    api.look(id).then((l) => { setLook(l); setStyle(l.cover) }).catch(() => setLook(null))
+    setLoadError('')
+    api.look(id).then((l) => { setLook(l); setStyle(l.cover) }).catch((e) => {
+      if (e instanceof ApiError && e.status === 404) setLook(null)
+      else setLoadError(errorText(e, 'load'))
+    })
   }, [id])
+  useEffect(load, [load])
 
-  if (look === undefined || items === null) return <div className="page"><div className="px label">LOADING…</div></div>
+  if (look === undefined || items === null) {
+    return <div className="page"><Loading error={loadError || (items ? '' : itemsError)} retry={() => { load(); reload() }} /></div>
+  }
   if (look === null) {
     return (
       <div className="page">
@@ -218,7 +262,7 @@ export function LookDetail() {
           {style === 'album' && !flipped && <div className="px label" style={{ textAlign: 'center' }}>TAP THE COVER FOR THE TRACKLIST</div>}
         </div>
 
-        {missing > 0 && <div className="px label" style={{ textAlign: 'center' }}>{missing} PIECE{missing > 1 ? 'S' : ''} FROM THIS LOOK WERE DELETED</div>}
+        {missing > 0 && <div className="px label" style={{ textAlign: 'center' }}>{missing} PIECE{missing > 1 ? 'S' : ''} FROM THIS LOOK {missing > 1 ? 'WERE' : 'WAS'} DELETED</div>}
         {style !== look.cover && (
           <button className="bevel px btn" style={{ flex: 'none' }} onClick={() => api.updateLook(look.id, { cover: style }).then(setLook).catch((e) => setError(errorText(e)))}>
             MAKE {STYLE_NAMES[style]} THE COVER

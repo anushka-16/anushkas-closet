@@ -14,7 +14,8 @@
 .worn.half { overflow: hidden; justify-content: flex-start; }
 .worn.half img { max-width: none; width: 200%; height: auto; max-height: none; flex: none; }
 .worn.half-right img { margin-left: -100%; }
-.body-stage.spin .worn img { animation: flickin .14s linear infinite; }
+.worn img { animation: flip .24s ease-out; }
+.worn.rolling img { animation: flickin .14s linear infinite; }
 
 /* AUTO DRESS page */
 .ad-panel {
